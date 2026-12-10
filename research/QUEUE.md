@@ -1,0 +1,18 @@
+# Research queue
+
+Living, reviewable queue. Read RESEARCH_PLAN.md first. Status: ready, proposed, blocked, in-review, done (merged and reviewed). Open PRs override stale status; do not duplicate their scope. Priority is order within the ready set.
+
+| ID | Status | Deliverable | Issue / dependency |
+|---|---|---|---|
+| R01.1 | ready | Map foundational software evolution and artificial life literature; annotated note with limits of analogy | #2 |
+| R01.2 | ready | Survey evolutionary programming, quality diversity, open-endedness, AI-driven code evolution and strong simple baselines | #2 |
+| R01.3 | ready | Survey software product lines, feature models, contracts, provenance and semantic equivalence; identify overlap with AppGenome | #2 |
+| R02.1 | proposed | Draft conceptual paper with definitions, objections and explicit research boundaries | R01.1–R01.3 |
+| R03.1 | proposed | Compare genome representation to existing engineering primitives; design decision and examples, no gratuitous version bump | R01.3, R02.1 |
+| R04.1 | ready | Review E001 protocol for confounds, costs, matched-information arm, test independence and analysis | #3 |
+| R05.1 | blocked | Design isolated agent harness and verify resource/authorization requirements | #4; protocol review; environment and budget |
+| R05.2 | blocked | Execute pilot and record all outcomes | #5; R05.1; explicit approval |
+| R06.1 | proposed | Formalize population/recombination/diversity hypotheses and potential failure cases | R01.2, R02.1 |
+| R07.1 | proposed | Synthesize reviewed research into conceptual paper and public research directions | R01–R04 |
+
+A frontier scan can inform any ready item. Add newly justified items with source and dependency; do not silently change the scope. Record changes in iteration records and request maintainer review.

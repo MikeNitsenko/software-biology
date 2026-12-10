@@ -25,6 +25,10 @@ Each hypothesis has a stable identifier. Statuses: proposed, protocol-ready, run
 
 Study populations, dependencies, capability transfer, resource limits, lifecycle and archival. Begin with isolated, finite populations; do not infer open-ended evolution from a short experiment.
 
+## Living research plan
+
+Read the [research plan](plan.html) for workstreams, decision gates and iteration records.
+
 ## Roadmap
 
 1. Review terminology and related work; stabilize E001 protocol before collecting data.
