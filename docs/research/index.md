@@ -25,6 +25,8 @@ The [founding essays](../essays/) explain the thought experiments and philosophi
 
 - [R01.1 — Software was evolving long before AI](foundations.html): ten foundational publications, direct conceptual overlap, counterevidence, and implications for the experimental design.
 
+- [R01.2 — Evolution is a strategy, not a guarantee](evolutionary-search.html): established search methods, diversity, recent counterevidence and stronger experimental controls.
+
 ## AppGenome
 
 [Draft vocabulary and example](appgenome.html). H01 and H05 are the first targets. A genome is a hypothesis about what information is worth preserving, not a substitute for source code.

@@ -34,3 +34,7 @@ An executable inheritance fixture with independent behavioral tests, state migra
 ## 2026-12-10 — [R01.1: Foundations of software evolution]({{ '/research/foundations.html' | relative_url }})
 
 A targeted literature review, including direct prior work and counterarguments. Narrows our research question without changing hypothesis status.
+
+## 2026-12-10 — [R01.2: Evolutionary search and its limits]({{ '/research/evolutionary-search.html' | relative_url }})
+
+A targeted review of established and LLM-driven search methods, recent counterevidence, resource accounting and independent evaluation. No experiment results.
