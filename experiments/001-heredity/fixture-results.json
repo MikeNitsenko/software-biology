@@ -1,0 +1,41 @@
+{
+  "kind": "hand_written_fixture",
+  "results": {
+    "Original": {
+      "scores": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "nonnegative": true,
+      "expected_trace": true
+    },
+    "Rewritten": {
+      "scores": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "nonnegative": true,
+      "expected_trace": true
+    },
+    "Regressed": {
+      "scores": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "nonnegative": true,
+      "expected_trace": false
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1",
+  "id": "mars-pizza",
+  "purpose": "Track completed pizza orders",
+  "capabilities": [
+    "complete_order",
+    "get_score"
+  ],
+  "invariants": [
+    "score_nonnegative",
+    "no_duplicate_order_credit"
+  ],
+  "mutable_traits": [
+    "implementation",
+    "presentation"
+  ],
+  "state_schema": {
+    "completed_orders": "unique string IDs"
+  },
+  "permissions": {
+    "network": false
+  },
+  "lineage": {
+    "parents": []
+  }
+}

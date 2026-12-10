@@ -1,0 +1,35 @@
+---
+layout: default
+title: Research agenda
+---
+
+# Research agenda
+
+Each hypothesis has a stable identifier. Statuses: proposed, protocol-ready, running, supported in scope, not supported, inconclusive. A result is always bounded by the evaluated tasks and conditions.
+
+| ID | Hypothesis | Test | Status |
+|---|---|---|---|
+| H01 | Semantic heredity | Preserve independent behavioral contracts across a rewrite | Protocol-ready |
+| H02 | Cumulative adaptation | Compare sequential changes against fresh generation | Proposed |
+| H03 | Recombination | Transfer a capability across implementations versus regenerate | Proposed |
+| H04 | Specialization | Compare variants under different task distributions | Proposed |
+| H05 | Genome efficiency | Compare cost per accepted change with and without a genome | Protocol-ready |
+| H06 | Invariant stability | Track violations over ten sequential mutations | Proposed |
+| H07 | Diversity advantage | Change requirements after selecting candidates; compare equal budgets | Proposed |
+
+## AppGenome
+
+[Draft vocabulary and example](appgenome.html). H01 and H05 are the first targets. A genome is a hypothesis about what information is worth preserving, not a substitute for source code.
+
+## Software ecology
+
+Study populations, dependencies, capability transfer, resource limits, lifecycle and archival. Begin with isolated, finite populations; do not infer open-ended evolution from a short experiment.
+
+## Roadmap
+
+1. Review terminology and related work; stabilize E001 protocol before collecting data.
+2. Construct held-out test cases and comparable agent prompts; measure a small pilot.
+3. Publish all trial records, including unsuccessful changes; invite replication.
+4. Decide whether to refine the representation, abandon it, or test recombination and diversity.
+
+New questions should be proposed through GitHub issues and reviewed before being added to the agenda.

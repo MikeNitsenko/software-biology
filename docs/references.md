@@ -1,0 +1,15 @@
+---
+layout: default
+title: Related work
+---
+
+# Related work
+
+This is a starting reading list, not a systematic literature review or a claim of novelty.
+
+- Hughes et al. (2024), [Open-Endedness is Essential for Artificial Superhuman Intelligence](https://proceedings.mlr.press/v235/hughes24a.html). A position paper proposing open-endedness as important to ASI. Relevant to novelty and learnability; not evidence that ordinary software populations become open-ended.
+- Google DeepMind (2025), [AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/). LLM-driven candidate generation with automated evaluation in algorithm discovery. Our question is different: retention of application behavior and the value of explicit hereditary information.
+
+## Reading queue
+
+Lehman's laws of software evolution; Avida and Tierra; genetic programming; software product lines and feature models; quality diversity and MAP-Elites; program synthesis and refinement; software provenance; agent evaluation. Contributions should include primary-source links, a short summary and a clear distinction from our hypotheses.

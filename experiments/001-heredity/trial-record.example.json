@@ -1,0 +1,22 @@
+{
+  "kind": "example_only_not_a_result",
+  "protocol_revision": null,
+  "task_id": null,
+  "arm": null,
+  "trial": null,
+  "source_revision": null,
+  "model_version": null,
+  "agent_version": null,
+  "prompt_digest": null,
+  "configuration_digest": null,
+  "seed": null,
+  "input_tokens": null,
+  "cached_input_tokens": null,
+  "output_tokens": null,
+  "billable_cost_usd": null,
+  "wall_seconds": null,
+  "accepted": null,
+  "failure_reason": null,
+  "critical_invariant_violations": null,
+  "artifact_digest": null
+}
