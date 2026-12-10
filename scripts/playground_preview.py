@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import threading
@@ -10,6 +11,18 @@ from theseus_checks import check_theseus
 from population_checks import check_population
 from garden_checks import check_garden
 from genome_checks import check_genome
+
+def check_formal_foundations(page, base):
+    for source in ('research/', 'references.html', 'journal/'):
+        response = page.goto(base + source)
+        assert response and response.ok, source
+        page.get_by_role('main').get_by_role('link', name=re.compile(r'^R02\.1')).click()
+        expect(page.get_by_role('heading', level=1)).to_have_text(
+            'Software Biology: Semantic Heredity and Governed Evolution in the Age of AI-Generated Software'
+        )
+    expect(page.get_by_role('heading', name=re.compile(r'Falsifiable propositions for H01'))).to_be_visible()
+    expect(page.get_by_role('row', name=re.compile(r'^H07'))).to_be_visible()
+    print('R02.1 research page and three incoming links checked.', flush=True)
 
 def main():
     evidence = Path("preview-evidence")
@@ -40,6 +53,7 @@ def main():
                 check_population(page, base, evidence)
                 check_garden(page, base, evidence)
                 check_genome(page, base, evidence)
+                check_formal_foundations(page, base)
                 assert not errors, errors
                 browser.close()
         finally:

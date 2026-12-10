@@ -29,6 +29,10 @@ The [founding essays](../essays/) explain the thought experiments and philosophi
 
 - [R01.3 — Does software need a genome?](contracts-and-heredity.html): existing representations, modern spec-driven development, a field-by-field audit and an information-matched example.
 
+## Formal foundations
+
+[R02.1 — Semantic heredity and governed evolution](formal-foundations.html) defines software identity, preservation and evolvability, and connects counterexamples to tests of H01–H07.
+
 ## AppGenome
 
 [Draft vocabulary and example](appgenome.html). H01 and H05 are the first targets. A genome is a hypothesis about what information is worth preserving, not a substitute for source code.

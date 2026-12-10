@@ -42,3 +42,7 @@ A targeted review of established and LLM-driven search methods, recent counterev
 ## 2026-12-10 — [R01.3: Does software need a genome?]({{ '/research/contracts-and-heredity.html' | relative_url }})
 
 A comparative audit of existing engineering representations and spec-driven agent development. Proposes a minimal inheritance profile and a strong information-matched control; no new schema or empirical results.
+
+## 2026-12-10 — [R02.1 — Formal foundations]({{ '/research/formal-foundations.html' | relative_url }})
+
+Defines identity, semantic preservation and evolvability in observable terms. Counterexamples connect the definitions to H01–H07 and motivate a three-arm E001 comparison.

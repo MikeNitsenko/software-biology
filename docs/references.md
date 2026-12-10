@@ -18,6 +18,8 @@ This is a starting reading list, not a systematic literature review or a claim o
 
 [R01.3 — Contracts, specifications and heredity](research/contracts-and-heredity.html) maps seventeen source records, including established representations and contemporary agent studies.
 
+[R02.1 — Formal foundations](research/formal-foundations.html#primary-sources-and-access) lists primary sources for behavioral refinement, liveness, provenance, test overfitting and evolutionary search.
+
 ## Reading queue
 
 Further reading: formal semantic equivalence and its limits; specification drift; interoperability; representation-specific agent evaluation; longitudinal empirical evidence. Contributions should include primary-source links, a short summary and a clear distinction from our hypotheses.
