@@ -8,6 +8,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 from theseus_checks import check_theseus
 from population_checks import check_population
+from garden_checks import check_garden
 
 def main():
     evidence = Path("preview-evidence")
@@ -36,6 +37,7 @@ def main():
                 assert page.evaluate("Array.from(document.styleSheets).some(s => s.href && s.href.endsWith('/assets/site.css'))")
                 check_theseus(page, base, evidence)
                 check_population(page, base, evidence)
+                check_garden(page, base, evidence)
                 assert not errors, errors
                 browser.close()
         finally:

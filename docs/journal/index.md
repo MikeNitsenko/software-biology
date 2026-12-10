@@ -22,3 +22,7 @@ An interactive model exploring five kinds of software identity. An illustration,
 ## 2026-12-10 — [Playground P002: Software populations]({{ '/playground/software-populations.html' | relative_url }})
 
 A deterministic toy model of diversity and selection under changing environments, with explicit costs and equal mutation budgets.
+
+## 2026-12-10 — [Playground P003: The Software Garden]({{ '/playground/software-garden.html' | relative_url }})
+
+A finite lifecycle model comparing generation, validation and retirement under resource constraints. An illustration, not empirical evidence.

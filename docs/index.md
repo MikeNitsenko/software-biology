@@ -28,6 +28,8 @@ As AI lowers the cost of creating and modifying software, the challenge may shif
 
 <div class="playground-feature"><span class="eyebrow">Interactive computational model · P002</span><h2>Software populations</h2><p>Keep one champion or preserve specialists? Explore the trade-off when the environment changes.</p><a class="play-button" href="{{ '/playground/software-populations.html' | relative_url }}">Explore the simulation →</a></div>
 
+<div class="playground-feature"><span class="eyebrow">Interactive computational model · P003</span><h2>The Software Garden</h2><p>Build, validate and recycle software with a finite resource budget. Can feedback-driven governance outperform fixed rules?</p><a class="play-button" href="{{ '/playground/software-garden.html' | relative_url }}">Enter the garden →</a></div>
+
 [Visit the Playground]({{ '/playground/' | relative_url }}).
 
 ## From ideas to experiments
