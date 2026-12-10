@@ -114,7 +114,7 @@ Random search has been a strong comparator in automated repair [F10]. MAP-Elites
 
 **R03.1.** Start with the smallest useful index of pinned obligations, change authority, state requirements and independent evidence. Try expressing the same information with existing contracts, provenance and a conventional document before proposing a new primitive. Test whether a reader can resolve these references, tell which version governs a task and distinguish a claim from its evidence. A recurring coordination benefit might justify a profile. A new language or runtime requires separate evidence. The proposed profile is independent of the published 0.1 schema.
 
-**R04.1.** The current [E001 protocol](https://github.com/MikeNitsenko/software-biology/blob/main/experiments/001-heredity/PROTOCOL.md) puts an information-matched arm in a follow-up. Review a three-arm initial comparison under the same agent workflow:
+**R04.1.** The [initial E001 protocol](https://github.com/MikeNitsenko/software-biology/blob/239aebd16e68d82464bc4c342b5fc30613540f1d/experiments/001-heredity/PROTOCOL.md) put an information-matched arm in a follow-up. We recommend a three-arm initial comparison under the same agent workflow.
 
 | Arm | Material supplied to the agent |
 |---|---|
