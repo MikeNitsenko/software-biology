@@ -212,6 +212,21 @@ class PilotAdapterTests(unittest.TestCase):
                 self.assertIsNone(attempted[0]["files"])
                 self.assertIsNotNone(attempted[0]["usage"])
 
+    def test_unexpected_provider_action_stops_batch_and_is_recorded(self):
+        manifest, config = pilot()
+        response = completion()
+        response["output"].append({"type": "web_search_call", "status": "completed"})
+        provider = FakeProvider([response])
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "generation"
+            self.assertFalse(run_fixture(manifest, config, out, provider))
+            self.assertEqual(len(provider.calls), 2)
+            entries = read_json(out / "submissions.json").values()
+            failure, = (entry for entry in entries if entry["disposition"] == "unevaluable")
+            self.assertFalse(failure["policy_compliance"])
+            self.assertEqual(failure["policy_violations"], ["unexpected_provider_action"])
+            self.assertEqual(failure["usage"]["inference_microusd"], 585)
+
     def test_http_worker_is_bounded_without_inherited_credentials_or_key_in_args(self):
         with patch("openai_pilot.subprocess.run") as worker:
             worker.return_value = subprocess.CompletedProcess([], 0, b'{"input_tokens":25}', b"")

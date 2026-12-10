@@ -251,6 +251,12 @@ def generate_trial(request, config, manifest, schedule, transport, mark_submitti
         receipt["reason"] = "provider_model_or_service_tier_mismatch"
         return terminal("unevaluable", prompt, wall(meter.usage), policy=False,
                         violations=(receipt["reason"],)), receipt, True
+    items = response.get("output")
+    if isinstance(items, list) and any(isinstance(item, dict) and item.get("type") not in
+                                       ("message", "reasoning") for item in items):
+        receipt["reason"] = "unexpected_provider_action"
+        return terminal("unevaluable", prompt, wall(meter.usage), policy=False,
+                        violations=(receipt["reason"],)), receipt, True
     files = None
     if response.get("status") != "completed":
         receipt["reason"] = "generation_incomplete"
