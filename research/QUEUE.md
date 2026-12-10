@@ -10,7 +10,7 @@ Living, reviewable queue. Read RESEARCH_PLAN.md first. Status: ready, proposed, 
 | R02.1 | in-review | [Formal foundations](../docs/research/formal-foundations.md) and [iteration record](iterations/2026-12-10-research-04.md). Completion requires maintainer acceptance and merge. | #2; R01.1–R01.3 |
 | R03.1 | proposed | Compare genome representation to existing engineering primitives; design decision and examples, no gratuitous version bump | R01.3, R02.1 |
 | R04.1 | in-review | [E001 three-arm protocol](../experiments/001-heredity/PROTOCOL.md) and [iteration record](iterations/2026-12-10-research-05.md). Maintainer approval and a frozen trial manifest are required before confirmatory collection. | #3 |
-| R05.1 | blocked | Design isolated agent harness and verify resource/authorization requirements | #4; protocol review; environment and budget |
+| R05.1 | in-review | [Isolated E001 evaluation harness](../experiments/001-heredity/HARNESS.md) and [iteration record](iterations/2026-12-10-research-06.md). Verify the approved runner and adapter before generated submissions. | #4 |
 | R05.2 | blocked | Execute pilot and record all outcomes | #5; R05.1; explicit approval |
 | R06.1 | proposed | Formalize population/recombination/diversity hypotheses and potential failure cases | R01.2, R02.1 |
 | R07.1 | proposed | Synthesize reviewed research into conceptual paper and public research directions | R01–R04 |
