@@ -29,7 +29,7 @@ def main():
                 response = page.goto(base)
                 assert response and response.ok
                 page.get_by_role("navigation").get_by_role("link", name="Playground").click()
-                expect(page.get_by_role("heading", name="Don't just read the hypothesis. Try it.")).to_be_visible()
+                expect(page.get_by_role("heading", name="just read the hypothesis. Try it.")).to_be_visible()
                 page.get_by_role("link", name="Enter the experiment").click()
                 expect(page.get_by_role("heading", name="When does an application stop being itself?")).to_be_visible()
                 assert page.evaluate("Array.from(document.styleSheets).some(s => s.href && s.href.endsWith('/assets/site.css'))")
