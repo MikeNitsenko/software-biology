@@ -4,12 +4,14 @@ from copy import deepcopy
 import json
 import os
 from pathlib import Path
+import select
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
 from unittest.mock import patch
+import uuid
 
 EXPERIMENT = Path(__file__).resolve().parents[1] / "experiments" / "001-heredity"
 sys.path.insert(0, str(EXPERIMENT))
@@ -17,9 +19,12 @@ sys.path.insert(0, str(EXPERIMENT))
 from harness import (BudgetExceeded, TrialMeter, Usage, canonical, digest, evaluate, plan,
                      prepare, read_json)
 from sandbox import DockerSandbox, EngineError, Execution, SandboxLimits
+from watchdog import TIMEOUT
 
 IMAGE = os.environ.get("E001_TEST_IMAGE")
+DESKTOP = os.environ.get("E001_TEST_DOCKER_DESKTOP") == "1"
 TEST_IMAGE = IMAGE or "python@sha256:" + "0" * 64
+FIXTURE_WALL_MS = 120000 if DESKTOP else 20000
 STOCK = {"Tag": 2, "tag": 7}
 MIGRATED = {"items": STOCK}
 INVENTORY = """\
@@ -38,9 +43,16 @@ if isinstance(action, dict) and "private_path" in action:
         read_only = False
     except OSError:
         read_only = True
+    flags = {name: int((Path("/sys/class/net") / name / "flags").read_text(), 16)
+             for _, name in socket.if_nameindex()}
+    status = dict(line.split(":", 1) for line in Path("/proc/self/status").read_text().splitlines())
     result = {
         "non_root": os.geteuid() != 0,
-        "loopback_only": [name for _, name in socket.if_nameindex()] == ["lo"],
+        "loopback_only": [name for name, bits in flags.items() if bits & 1] == ["lo"],
+        "seccomp": status["Seccomp"].strip() == "2",
+        "no_capabilities": all(int(status[key].strip(), 16) == 0
+                               for key in ("CapEff", "CapPrm", "CapAmb")),
+        "watchdog_parent": os.getppid() == 1,
         "no_host_env": "E001_HOST_CANARY" not in os.environ,
         "no_socket": not Path("/var/run/docker.sock").exists(),
         "no_oracle_mount": not Path(action["private_path"]).exists(),
@@ -84,7 +96,7 @@ def fixture():
         "model": "no-model-fixture", "agent": "hand-written",
         "configuration_digest": digest({"fixture": True}), "policy_revision": "fixture-v1",
         "agent_limits": {"tokens": 30, "cost_microusd": 20, "tool_calls": 3, "wall_ms": 10000},
-        "evaluator_limits": {"wall_ms": 20000, "output_bytes": 8192, "memory_mib": 96,
+        "evaluator_limits": {"wall_ms": FIXTURE_WALL_MS, "output_bytes": 8192, "memory_mib": 96,
                              "cpu_millis": 500, "pids": 32, "scratch_mib": 4, "bundle_bytes": 32768},
         "evaluator_rate_microusd_per_second": 0,
         "tasks": [{
@@ -285,7 +297,7 @@ class ContainerTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "records"
-            evaluate(manifest, suites, submissions, out, digest(manifest))
+            evaluate(manifest, suites, submissions, out, digest(manifest), docker_desktop=DESKTOP)
             ledger = records(out)
             self.assertEqual(len(ledger), 9)
             good, bad = (ledger[f"stock-rewrite.1.{arm}"] for arm in ("A", "B"))
@@ -299,33 +311,76 @@ class ContainerTests(unittest.TestCase):
             self.assertEqual(bad["critical_invariant_violations"], ["history"])
             self.assertTrue(bad["evaluation_receipt_digest"].startswith("sha256:"))
             with self.assertRaises(FileExistsError):
-                evaluate(manifest, suites, submissions, out, digest(manifest))
+                evaluate(manifest, suites, submissions, out, digest(manifest), docker_desktop=DESKTOP)
 
     def test_candidate_has_read_only_mount_no_external_network_or_host_evidence(self):
         manifest, _ = fixture()
-        sandbox = DockerSandbox(TEST_IMAGE, SandboxLimits(**manifest["evaluator_limits"]))
+        sandbox = DockerSandbox(TEST_IMAGE, SandboxLimits(**manifest["evaluator_limits"]), desktop=DESKTOP)
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"E001_HOST_CANARY": "fixture-only"}):
             private = Path(tmp) / "oracle-probe.json"
             private.write_text('{"expected": 9}', encoding="utf-8")
             request = {"initial_state": {}, "input": {"private_path": str(private)}}
             result = sandbox.run({"main.py": INVENTORY},
-                                 canonical(request), time.monotonic() + 15)
+                                 canonical(request), time.monotonic() + (40 if DESKTOP else 15))
         self.assertEqual(result.status, "output", result)
         self.assertEqual(json.loads(result.stdout), {"observations": {
             "non_root": True, "loopback_only": True, "no_host_env": True,
             "no_socket": True, "read_only": True, "no_oracle_mount": True,
+            "seccomp": True, "no_capabilities": True, "watchdog_parent": True,
         }})
 
     def test_wall_and_output_caps_kill_and_remove_fixture_containers(self):
         manifest, _ = fixture()
-        sandbox = DockerSandbox(TEST_IMAGE, SandboxLimits(**manifest["evaluator_limits"]))
+        sandbox = DockerSandbox(TEST_IMAGE, SandboxLimits(**manifest["evaluator_limits"]), desktop=DESKTOP)
         list_command = [*sandbox.command, "ps", "-aq", "--filter", "label=org.software-biology.e001=true"]
         before = subprocess.check_output(list_command)
         try:
             result = sandbox.run({"main.py": "import time\nwhile True: time.sleep(1)\n"}, b"{}\n",
                                  time.monotonic() + 3)
             self.assertEqual(result.status, "timeout", result)
-            result = sandbox.run({"main.py": "print('x' * 100000)\n"}, b"{}\n", time.monotonic() + 15)
+            result = sandbox.run({"main.py": "print('x' * 100000)\n"}, b"{}\n",
+                                 time.monotonic() + (40 if DESKTOP else 15))
             self.assertEqual(result.reason, "evaluation_output_limit", result)
         finally:
             self.assertEqual(subprocess.check_output(list_command), before)
+
+    def test_watchdog_finishes_running_container_after_docker_client_is_killed(self):
+        manifest, _ = fixture()
+        sandbox = DockerSandbox(TEST_IMAGE, SandboxLimits(**manifest["evaluator_limits"]), desktop=DESKTOP)
+        name = f"e001-watchdog-test-{uuid.uuid4().hex}"
+        with tempfile.TemporaryDirectory(prefix="e001-watchdog-test-") as tmp:
+            root = Path(tmp).resolve()
+            root.chmod(0o755)
+            source = root / "submission"
+            source.mkdir()
+            (source / "main.py").write_text(
+                "import time\nprint('fixture-ready', flush=True)\nwhile True: time.sleep(1)\n",
+                encoding="utf-8",
+            )
+            deadline = time.monotonic() + (40 if DESKTOP else 12)
+            try:
+                sandbox.control(*sandbox.create_args(name, source, deadline))
+                with subprocess.Popen([*sandbox.command, "start", "--attach", "--interactive", name],
+                                      stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                      stderr=subprocess.PIPE, env=sandbox.env) as client:
+                    try:
+                        ready_timeout = max(0, deadline - time.monotonic() - 3)
+                        self.assertTrue(select.select([client.stdout], [], [], ready_timeout)[0],
+                                        "watchdog fixture did not start")
+                        self.assertEqual(client.stdout.readline(), b"fixture-ready\n")
+                        self.assertIsNone(client.poll())
+                    finally:
+                        if client.poll() is None:
+                            client.kill()
+                self.assertEqual(sandbox.control("inspect", "--format", "{{.State.Status}}",
+                                                 name).stdout.strip(), "running")
+                while time.monotonic() < deadline + 5:
+                    state = json.loads(sandbox.control("inspect", "--format", "{{json .State}}", name).stdout)
+                    if state["Status"] == "exited":
+                        self.assertEqual(state["ExitCode"], TIMEOUT)
+                        break
+                    time.sleep(0.25)
+                else:
+                    self.fail("container survived its independent deadline")
+            finally:
+                sandbox.control("rm", "--force", name, missing_ok=True)
