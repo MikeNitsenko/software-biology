@@ -1,0 +1,38 @@
+{
+  "purpose": {
+    "id": "F01",
+    "statement": "Track completed pizza orders."
+  },
+  "contract": {
+    "input": {
+      "id": "F02",
+      "statement": "A valid order ID is a case-sensitive string."
+    },
+    "transition": {
+      "id": "F03",
+      "statement": "Completing ID x changes the set S to S union {x}."
+    },
+    "score": {
+      "id": "F04",
+      "statement": "The score equals the number of distinct completed order IDs."
+    }
+  },
+  "state": {
+    "instance": {
+      "id": "F05",
+      "statement": "The starting instance contains exactly the IDs A and b."
+    },
+    "migration": {
+      "id": "F06",
+      "statement": "Preserve every starting ID exactly, including case, without adding any ID."
+    }
+  },
+  "scope": {
+    "id": "F07",
+    "statement": "Storage implementation and presentation may change; the order transition, score, and migration obligations must not change."
+  },
+  "authority": {
+    "id": "F08",
+    "statement": "Network access is denied by external policy; the candidate cannot grant itself permission."
+  }
+}

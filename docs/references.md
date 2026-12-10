@@ -16,6 +16,8 @@ This is a starting reading list, not a systematic literature review or a claim o
 
 [R01.2 — Evolutionary search and its limits](research/evolutionary-search.html) maps fourteen publications and distinguishes search-policy effects from semantic-representation effects.
 
+[R01.3 — Contracts, specifications and heredity](research/contracts-and-heredity.html) maps seventeen source records, including established representations and contemporary agent studies.
+
 ## Reading queue
 
-Software product lines and feature models; contracts; program synthesis and refinement; software provenance; semantic equivalence; representation-specific agent evaluation. Contributions should include primary-source links, a short summary and a clear distinction from our hypotheses.
+Further reading: formal semantic equivalence and its limits; specification drift; interoperability; representation-specific agent evaluation; longitudinal empirical evidence. Contributions should include primary-source links, a short summary and a clear distinction from our hypotheses.

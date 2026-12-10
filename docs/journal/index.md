@@ -38,3 +38,7 @@ A targeted literature review, including direct prior work and counterarguments. 
 ## 2026-12-10 — [R01.2: Evolutionary search and its limits]({{ '/research/evolutionary-search.html' | relative_url }})
 
 A targeted review of established and LLM-driven search methods, recent counterevidence, resource accounting and independent evaluation. No experiment results.
+
+## 2026-12-10 — [R01.3: Does software need a genome?]({{ '/research/contracts-and-heredity.html' | relative_url }})
+
+A comparative audit of existing engineering representations and spec-driven agent development. Proposes a minimal inheritance profile and a strong information-matched control; no new schema or empirical results.
