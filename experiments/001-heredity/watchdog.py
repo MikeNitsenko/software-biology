@@ -10,6 +10,9 @@ import time
 
 TIMEOUT = 124
 WATCHDOG_ERROR = 125
+STARTUP_TIMEOUT = 126
+EXECUTION_TIMEOUT = 127
+READY = b"E001 watchdog ready\n"
 PR_SET_DUMPABLE = 4
 
 
@@ -31,7 +34,7 @@ def isolation_ready():
 
 def main():
     try:
-        expires_ms, maximum_ms = map(int, sys.argv[1:])
+        expires_ms, maximum_ms, *timing = map(int, sys.argv[1:])
         # The host deadline bounds late starts; the local clock bounds live execution.
         remaining = min(expires_ms - time.time_ns() // 1_000_000, maximum_ms) / 1000
         if remaining <= 0:
@@ -41,10 +44,27 @@ def main():
             return WATCHDOG_ERROR
         # Linux rejects signals to namespace PID 1 when it has no handler.
         signal.signal(signal.SIGINT, signal.SIG_DFL)
+        if time.monotonic() >= deadline:
+            return TIMEOUT
+        timeout_status = TIMEOUT
+        if timing:
+            starts_by_ms, execution_ms = timing
+            if time.time_ns() // 1_000_000 >= starts_by_ms:
+                return STARTUP_TIMEOUT
+            execution_deadline = time.monotonic() + execution_ms / 1000
+            if execution_deadline < deadline:
+                deadline = execution_deadline
+                timeout_status = EXECUTION_TIMEOUT
+            # The candidate inherits stdout only after this prefix has been written.
+            os.write(sys.stdout.fileno(), READY)
         child = subprocess.Popen([sys.executable, "-E", "-s", "-B", "/submission/main.py"])
-        return 0 if child.wait(timeout=max(0, deadline - time.monotonic())) == 0 else 1
-    except subprocess.TimeoutExpired:
-        return TIMEOUT
+        try:
+            return_code = child.wait(timeout=max(0, deadline - time.monotonic()))
+        except subprocess.TimeoutExpired:
+            return timeout_status
+        if time.monotonic() >= deadline:
+            return timeout_status
+        return 0 if return_code == 0 else 1
     except (AttributeError, KeyError, OSError, ValueError):
         return WATCHDOG_ERROR
 
