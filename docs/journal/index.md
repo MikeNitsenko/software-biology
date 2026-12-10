@@ -26,3 +26,7 @@ A deterministic toy model of diversity and selection under changing environments
 ## 2026-12-10 — [Playground P003: The Software Garden]({{ '/playground/software-garden.html' | relative_url }})
 
 A finite lifecycle model comparing generation, validation and retirement under resource constraints. An illustration, not empirical evidence.
+
+## 2026-12-10 — [Playground P004: AppGenome Explorer]({{ '/playground/appgenome-explorer.html' | relative_url }})
+
+An executable inheritance fixture with independent behavioral tests, state migration, declaration policy and branching provenance. Not an AI-agent study.

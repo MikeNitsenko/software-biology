@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright
 from theseus_checks import check_theseus
 from population_checks import check_population
 from garden_checks import check_garden
+from genome_checks import check_genome
 
 BASE = "https://mikenitsenko.github.io/software-biology/"
 EXPECTED = os.environ.get("EXPECTED_REVISION", "")
@@ -125,7 +126,8 @@ def run():
                 check_theseus(page, BASE, EVIDENCE)
                 check_population(page, BASE, EVIDENCE)
                 check_garden(page, BASE, EVIDENCE)
-                report["playground"] = "P001, P002 and P003 interaction checks passed"
+                check_genome(page, BASE, EVIDENCE)
+                report["playground"] = "P001–P004 interaction checks passed"
             browser.close()
         # Check the revision again to catch a deployment changing during the crawl.
         if EXPECTED:
