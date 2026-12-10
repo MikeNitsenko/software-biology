@@ -55,6 +55,8 @@ A thoughtful lifecycle therefore distinguishes an artifact's retirement from the
 
 Software ecology without decomposition risks becoming software accumulation. The environmental metaphor is helpful here because it reminds us that a system is not sustainable merely because it can produce more things.
 
+<div class="playground-feature"><span class="eyebrow">Try it yourself / P003</span><h2>Can a garden sustain itself?</h2><p>Compare lifecycle policies with limited compute and storage. See how building, validation and retirement compete for resources.</p><a class="play-button" href="{{ '/playground/software-garden.html' | relative_url }}">Enter the garden →</a></div>
+
 ## The smallest useful garden
 
 We can begin with a few hand-written applications, a bounded agent-assisted modification task, independent tests and human review. The project does not need autonomous replication, a public marketplace, a new runtime, or permission to alter production systems.
