@@ -1,6 +1,6 @@
 # E001 — Behavioral heredity and genome efficiency
 
-**Status.** Proposed protocol for maintainer review under [#3](https://github.com/MikeNitsenko/software-biology/issues/3). Freeze the approved protocol and trial manifest before confirmatory collection. No agent trials have been run under this protocol.
+**Status.** Proposed protocol for maintainer review under [#3](https://github.com/MikeNitsenko/software-biology/issues/3). The [exploratory pilot and replay](results/README.md) are recorded separately. Review and approve the [confirmatory collection proposal](CONFIRMATORY.md) and its private trial manifest before collection.
 
 ## Hypotheses and comparisons
 
