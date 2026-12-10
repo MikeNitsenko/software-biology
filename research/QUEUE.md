@@ -7,7 +7,7 @@ Living, reviewable queue. Read RESEARCH_PLAN.md first. Status: ready, proposed, 
 | R01.1 | done | Map foundational software evolution and artificial life literature; [reviewed note and source register](../docs/research/foundations.md) (maintainer acceptance of this PR completes the deliverable) | #2 |
 | R01.2 | done | [Review and source register](../docs/research/evolutionary-search.md): evolutionary programming, diversity, AI-driven search and strong baselines (complete upon maintainer acceptance of this PR) | #2 |
 | R01.3 | done | [Comparative review](../docs/research/contracts-and-heredity.md), source register and matched examples (complete upon maintainer acceptance of this PR) | #2 |
-| R02.1 | proposed | Draft conceptual paper with definitions, objections and explicit research boundaries | R01.1–R01.3 |
+| R02.1 | in-review | [Formal foundations](../docs/research/formal-foundations.md) and [iteration record](iterations/2026-12-10-research-04.md). Completion requires maintainer acceptance and merge. | #2; R01.1–R01.3 |
 | R03.1 | proposed | Compare genome representation to existing engineering primitives; design decision and examples, no gratuitous version bump | R01.3, R02.1 |
 | R04.1 | ready | Review E001 protocol for confounds, costs, matched-information arm, test independence and analysis | #3 |
 | R05.1 | blocked | Design isolated agent harness and verify resource/authorization requirements | #4; protocol review; environment and budget |
