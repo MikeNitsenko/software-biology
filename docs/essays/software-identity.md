@@ -19,6 +19,8 @@ The classical Ship of Theseus asks whether an object remains itself as its mater
 
 Now suppose we create a second app from the same source, with a fresh database. Is it the same program? It may be the same implementation but a different instance. Conversely, two implementations may share the same behavior for a particular set of inputs. They need not share the same source code.
 
+<div class="playground-feature"><span class="eyebrow">Try it yourself / P001</span><h2>Where would you draw the line?</h2><p>Change the artifact and compare five definitions of identity in our interactive model.</p><a class="play-button" href="{{ '/playground/ship-of-theseus.html' | relative_url }}">Open the Ship of Theseus →</a></div>
+
 ## Identity is not one thing
 
 There are at least four different notions of sameness:

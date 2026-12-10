@@ -22,6 +22,12 @@ As AI lowers the cost of creating and modifying software, the challenge may shif
 
 [Explore all essays and join the discussion]({{ '/essays/' | relative_url }}).
 
+## Explore the ideas yourself
+
+<div class="playground-feature"><span class="eyebrow">Interactive thought experiment · P001</span><h2>The Ship of Theseus</h2><p>Replace an application's code, interface, runtime and state. Decide which properties make it the same application.</p><a class="play-button" href="{{ '/playground/ship-of-theseus.html' | relative_url }}">Try the experiment →</a></div>
+
+[Visit the Playground]({{ '/playground/' | relative_url }}).
+
 ## From ideas to experiments
 
 <div class="cards">

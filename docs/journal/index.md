@@ -14,3 +14,7 @@ Founding note. Why investigate hereditary software, what would falsify the idea,
 ## 2026-12-10 — [Founding essays: from abundance to cultivation](../essays/)
 
 Four exploratory essays make the reasoning behind the project accessible: temporary software, identity and heredity, software populations, and human-directed evolution. These are conceptual arguments, not experiment results.
+
+## 2026-12-10 — [Playground P001: The Ship of Theseus]({{ '/playground/ship-of-theseus.html' | relative_url }})
+
+An interactive model exploring five kinds of software identity. An illustration, not an empirical study.
