@@ -90,7 +90,7 @@ An important distinction follows: **inheritance of a declaration is not inherita
 
 | Hypothesis | Operational implication | Failure or competing explanation |
 |---|---|---|
-| H01 — Semantic heredity | Compare the proportion of accepted modifications that satisfy fixed inherited contracts | Conventional source, tests and specifications already preserve those properties |
+| H01 — Semantic heredity | Compare the proportion of all attempted modifications that satisfy fixed inherited contracts; report task acceptance separately | Conventional source, tests and specifications already preserve those properties |
 | H02 — Cumulative adaptation | Compare sequential modifications with fresh starts under matched total resources | Earlier changes accumulate errors or irrelevant constraints |
 | H05 — Genome efficiency | Compare cost per accepted change, including authoring and maintenance costs | Extra context, not genome structure, explains apparent gains |
 | H06 — Invariant stability | Measure violations across a predetermined sequence of changes | Public tests are overfit or the evaluator misses regressions |
