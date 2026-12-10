@@ -7,8 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -v
+      - name: Test E001 with trusted fixtures
+        env:
+          E001_TEST_IMAGE: docker.io/library/python:3.12-slim-bookworm@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d
+        run: |
+          docker pull "$E001_TEST_IMAGE"
+          python -m unittest discover -s tests -v
       - run: python experiments/001-heredity/run.py

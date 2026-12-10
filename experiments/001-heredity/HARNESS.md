@@ -1,0 +1,49 @@
+# E001 isolated evaluation harness
+
+This harness prepares allocations and evaluates final Python submissions under the [E001 protocol](PROTOCOL.md). It implements the fixture and evaluation boundary for [#4](https://github.com/MikeNitsenko/software-biology/issues/4). The hand-written inventory controls in [the CI tests](../../tests/test_e001_harness.py) are public fixtures. Reserve separate tasks and private evaluator material for an authorized pilot or confirmatory collection.
+
+## Inputs and allocation
+
+The CLI uses Python 3.12 and standard-library dependencies. ./harness.py in the examples below refers to this directory.
+
+    python harness.py plan experiment.json
+    python harness.py prepare experiment.json <allocation-id> <new-workspace>
+
+Keep the complete manifest on the trusted coordinator. Hand the adapter only the prepared workspace and its allocation metadata. The metadata records hashes rather than private evaluator content. Each workspace starts from the same pinned task files and state. Arm A receives the common materials, B receives the Markdown contract in inheritance.txt, and C receives AppGenome JSON at that same location. Review the two documents against a common fact inventory before freezing. The harness checks their presence and representation.
+
+The manifest contains:
+
+| Field | Meaning |
+|---|---|
+| protocol_revision, phase, schedule_seed, replicates | Frozen protocol revision, fixture/pilot/confirmatory phase, scheduling seed and three replicates. |
+| image, model, agent, configuration_digest, policy_revision | Common digest-pinned Linux Python image and pinned adapter and policy identifiers. |
+| agent_limits | Shared tokens, cost_microusd, tool_calls and wall_ms caps. |
+| evaluator_limits | Shared wall_ms for an entire trial's evaluation, and per-process-set memory_mib, cpu_millis, pids, scratch_mib, output_bytes and bundle_bytes. |
+| evaluator_rate_microusd_per_second | Approved operating rate for evaluator wall time. Keep authoring, maintenance and pilot costs in the separate protocol ledger. |
+| tasks | Each task supplies id, application, kind (rewrite, feature or state), source_revision, files, initial_state, markdown, appgenome, suite_digest, h01_rewrite and migration_required. Put common task instructions and public tests among files. |
+
+Use the inventory fixture factory in [the tests](../../tests/test_e001_harness.py) as a concrete manifest and suite example. Canonical JSON consists of sorted keys, ASCII escaping and compact separators. harness.digest returns its SHA-256, prefixed with sha256:. plan prints the manifest digest and the randomized task/replicate blocks with A/B/C within each block. Pin the schedule plus the approved budgets and rates before collection. Confirmatory planning requires at least ten tasks, three applications and three replicates per arm. The operator freezes pilot and confirmatory manifests separately and checks that they use disjoint tasks.
+
+## Submissions and independent evaluator
+
+A trusted generation adapter can use TrialMeter to reserve worst-case charges **before** each call and settle actual use. Give the downstream call the returned time allowance and a provider-side output cap. Count cached input as part of total input. Use a fresh session per allocation and close it on the single final submission. The adapter owns every generation call, external policy evidence and enforcement of provider-side limits. This repository supplies the accounting and evaluation interface. There is no agent client, API call or credential provisioning.
+
+With the private evaluator files outside the agent workspace, run:
+
+    python harness.py evaluate experiment.json --suites evaluator.json \
+      --submissions submissions.json --output <new-private-records-directory> \
+      --approved-manifest-digest <digest-from-the-approved-plan>
+
+The digest checks the frozen input. The operator is responsible for the separate human authorization required by the protocol. The suite JSON is keyed by task ID. Each check has id, group (new_task, retained or migration), critical, input, expected and follow_up. Expected JSON always has observations. A migration also has an exact expected state and a follow-up object with input and expected. Set follow_up to null for other checks. Give each check a fresh copy of the initial state. A migration follow-up runs in a **new** container with only the emitted checkpoint as state. Use unique synthetic cases and keep expected outputs independent of candidate code.
+
+The submission JSON is keyed by allocation ID and contains at most one terminal entry per allocation. An entry has disposition (submitted, timeout, missing_candidate or budget_exceeded), files (a relative UTF-8 file map with main.py for a submitted candidate, otherwise null), usage (the TrialMeter counters, or null if unavailable on a non-submission), prompt_digest, policy_compliance (true, false or null) and policy_violations (a list). The trusted adapter supplies policy evidence. Missing policy evidence cannot produce acceptance.
+
+The container calls main.py with one JSON line on standard input containing initial_state and input. It must return one JSON object on standard output. That object contains observations and, for migrations, the exported state that the next process will consume. The evaluator compares exact canonical JSON outside the container. Candidate code sees its current input but receives no suite file, expected output, verdict, other case, or receipt. This interface supports explicit JSON checkpoints for Python synthetic tasks.
+
+Evaluation checks the suite hashes, budget and authorization digest before launch. It records checks in all applicable groups until the common evaluator deadline or an infrastructure stop. Each allocation gets one JSON record, including missing, failed or unevaluable submissions. The output directory must be new. Records are initialized before execution starts and updated atomically, so an interruption preserves the allocated denominator and available usage. The implementation performs one evaluation attempt and stops the batch on runner failures. Retain the frozen inputs and record files together for provenance.
+
+## Runner requirements
+
+Use an approved disposable Linux runner with a local Docker Engine, the built-in seccomp profile and working memory, swap, CPU and PID limits. Preload the pinned runtime image. The harness disables image pulls during evaluation. It runs the candidate as an unprivileged UID without capabilities, external networking, host environment or Docker socket, using a read-only root and code mount, bounded tmpfs, and a combined process output cap. The coordinator destroys each container after the invocation. A cleanup error stops further evaluation. The trusted runner and its image are part of the isolation boundary. Verify them and the external adapter on the intended environment before any generated submission is authorized. [Docker runtime controls](https://docs.docker.com/engine/containers/run/) · [Resource limits](https://docs.docker.com/engine/containers/resource_constraints/) · [Seccomp](https://docs.docker.com/engine/security/seccomp/)
+
+The repository CI runs the sandbox checks with hand-written code only. It exercises allowed behavior and a state regression, output and wall limits, network isolation, read-only staging and host environment isolation. CI fixture results are verification of the harness, with no agent inference or benchmark measurement.
