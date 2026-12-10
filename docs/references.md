@@ -14,6 +14,8 @@ This is a starting reading list, not a systematic literature review or a claim o
 
 [R01.1 — Foundations of software evolution](research/foundations.html) provides an annotated register of ten publications with access limitations, including conflicting evidence and conceptual objections. This is a targeted review, not an exhaustive bibliography.
 
+[R01.2 — Evolutionary search and its limits](research/evolutionary-search.html) maps fourteen publications and distinguishes search-policy effects from semantic-representation effects.
+
 ## Reading queue
 
-Genetic programming; search-based software engineering; software product lines and feature models; quality diversity and MAP-Elites; program synthesis and refinement; software provenance; agent evaluation. Contributions should include primary-source links, a short summary and a clear distinction from our hypotheses.
+Software product lines and feature models; contracts; program synthesis and refinement; software provenance; semantic equivalence; representation-specific agent evaluation. Contributions should include primary-source links, a short summary and a clear distinction from our hypotheses.
