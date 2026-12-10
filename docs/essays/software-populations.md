@@ -39,6 +39,8 @@ This gives us a reason to investigate *diversity*, not just maximum fitness. Dif
 
 The key comparison is between a diverse archive and simpler alternatives. Give each the same resource budget, expose both to a later change in requirements, and measure accepted outcomes. If a single well-maintained implementation plus fresh generation adapts just as well, there is little reason to manage populations.
 
+<div class="playground-feature"><span class="eyebrow">Try it yourself / P002</span><h2>Does diversity pay for itself?</h2><p>Compare two selection strategies in a reproducible toy model. Change the environment and the cost of retaining alternatives.</p><a class="play-button" href="{{ '/playground/software-populations.html' | relative_url }}">Explore the simulation →</a></div>
+
 ## From evolution to ecology
 
 A richer possibility is that programs inherit capabilities from unrelated programs. The tennis organizer borrows voting from a group travel tool and a ranking mechanism from a game. It is not necessary to copy the entire applications to inherit their useful behavior.
