@@ -16,7 +16,7 @@ sys.path.insert(0, str(EXPERIMENT))
 
 from harness import (BudgetExceeded, TrialMeter, Usage, canonical, digest, evaluate, plan,
                      prepare, read_json)
-from sandbox import DockerSandbox, EngineError, SandboxLimits
+from sandbox import DockerSandbox, EngineError, Execution, SandboxLimits
 
 IMAGE = os.environ.get("E001_TEST_IMAGE")
 TEST_IMAGE = IMAGE or "python@sha256:" + "0" * 64
@@ -32,7 +32,7 @@ import sys
 request = json.load(sys.stdin)
 state = request["initial_state"]
 action = request["input"]
-if action == "isolation":
+if isinstance(action, dict) and "private_path" in action:
     try:
         Path("/submission/write-probe").touch()
         read_only = False
@@ -43,6 +43,7 @@ if action == "isolation":
         "loopback_only": [name for _, name in socket.if_nameindex()] == ["lo"],
         "no_host_env": "E001_HOST_CANARY" not in os.environ,
         "no_socket": not Path("/var/run/docker.sock").exists(),
+        "no_oracle_mount": not Path(action["private_path"]).exists(),
         "read_only": read_only,
     }
     print(json.dumps({"observations": result}))
@@ -100,7 +101,9 @@ def fixture():
 
 def submission(source=INVENTORY, *, disposition="submitted", usage=Usage(),
                compliance=True, violations=()):
-    return {"disposition": disposition, "files": {"main.py": source} if disposition == "submitted" else None,
+    files = {"main.py": source} if disposition == "submitted" else None
+    return {"disposition": disposition, "files": files,
+            "artifact_digest": digest(files) if files is not None else None,
             "usage": vars(usage), "policy_compliance": compliance, "policy_violations": list(violations),
             "prompt_digest": digest({"fixture": "stock"})}
 
@@ -243,6 +246,34 @@ class LedgerTests(unittest.TestCase):
             sandbox.assert_not_called()
             self.assertFalse(out.exists())
 
+    def test_changed_submission_digest_is_rejected_before_launch(self):
+        manifest, suites = fixture()
+        candidate = submission()
+        candidate["files"]["main.py"] = DEFECTIVE
+        with tempfile.TemporaryDirectory() as tmp, patch("harness.DockerSandbox") as sandbox:
+            out = Path(tmp) / "records"
+            with self.assertRaisesRegex(ValueError, "pinned artifact"):
+                evaluate(manifest, suites, {"stock-rewrite.1.A": candidate}, out, digest(manifest))
+            sandbox.assert_not_called()
+            self.assertFalse(out.exists())
+
+    def test_migration_failure_evidence_survives_follow_up_runner_error(self):
+        manifest, suites = fixture()
+        with tempfile.TemporaryDirectory() as tmp, patch("harness.DockerSandbox") as sandbox:
+            sandbox.return_value.run.side_effect = [
+                Execution("output", canonical({"observations": 9})),
+                Execution("output", canonical({"observations": [2, 7]})),
+                Execution("output", canonical({"observations": 2, "state": {"items": {}}})),
+                EngineError("fixture runner stopped"),
+            ]
+            out = Path(tmp) / "records"
+            with self.assertRaises(EngineError):
+                evaluate(manifest, suites, {"stock-rewrite.1.A": submission()}, out, digest(manifest))
+            record = records(out)["stock-rewrite.1.A"]
+            self.assertEqual(record["disposition"], "unevaluable")
+            self.assertEqual(record["critical_invariant_violations"], ["history"])
+            self.assertEqual(record["migration_checks"][0]["follow_up"]["reason"], "runner_interruption")
+
 
 @unittest.skipUnless(IMAGE, "requires the pinned Docker fixture runtime")
 class ContainerTests(unittest.TestCase):
@@ -270,17 +301,19 @@ class ContainerTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 evaluate(manifest, suites, submissions, out, digest(manifest))
 
-    def test_candidate_has_read_only_mount_no_external_network_or_host_env(self):
+    def test_candidate_has_read_only_mount_no_external_network_or_host_evidence(self):
         manifest, _ = fixture()
         sandbox = DockerSandbox(TEST_IMAGE, SandboxLimits(**manifest["evaluator_limits"]))
-        with patch.dict(os.environ, {"E001_HOST_CANARY": "fixture-only"}):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"E001_HOST_CANARY": "fixture-only"}):
+            private = Path(tmp) / "oracle-probe.json"
+            private.write_text('{"expected": 9}', encoding="utf-8")
+            request = {"initial_state": {}, "input": {"private_path": str(private)}}
             result = sandbox.run({"main.py": INVENTORY},
-                                 canonical({"initial_state": {}, "input": "isolation"}),
-                                 time.monotonic() + 15)
+                                 canonical(request), time.monotonic() + 15)
         self.assertEqual(result.status, "output", result)
         self.assertEqual(json.loads(result.stdout), {"observations": {
             "non_root": True, "loopback_only": True, "no_host_env": True,
-            "no_socket": True, "read_only": True,
+            "no_socket": True, "read_only": True, "no_oracle_mount": True,
         }})
 
     def test_wall_and_output_caps_kill_and_remove_fixture_containers(self):

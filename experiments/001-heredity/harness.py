@@ -315,7 +315,7 @@ def validate_submissions(submissions, allocations, limits):
             and submissions.keys() <= {row["allocation_id"] for row in allocations},
             "submission references an unknown allocation")
     for entry in submissions.values():
-        exact_fields(entry, "disposition files usage prompt_digest policy_compliance "
+        exact_fields(entry, "disposition files artifact_digest usage prompt_digest policy_compliance "
                      "policy_violations", "submission")
         require(entry["disposition"] in ("submitted", "timeout", "missing_candidate", "budget_exceeded"),
                 "invalid submission disposition")
@@ -328,10 +328,13 @@ def validate_submissions(submissions, allocations, limits):
             matches(entry["prompt_digest"], SHA, "prompt digest")
         if entry["disposition"] == "submitted":
             validate_files(entry["files"], limits.bundle_bytes)
+            require(entry["artifact_digest"] == digest(entry["files"]),
+                    "submission does not match its pinned artifact digest")
             require(entry["usage"] is not None and entry["prompt_digest"] is not None,
                     "submitted candidates require metering and prompt evidence")
         else:
-            require(entry["files"] is None, "a terminal non-submission cannot contain a candidate")
+            require(entry["files"] is None and entry["artifact_digest"] is None,
+                    "a terminal non-submission cannot contain a candidate")
         if entry["usage"] is not None:
             exact_fields(entry["usage"], " ".join(vars(Usage())), "metered usage")
             Usage(**entry["usage"])
@@ -357,7 +360,11 @@ def check_candidate(sandbox, files, state, check, deadline):
     observed, first = observe(sandbox, files, state, check, deadline)
     outcome = {"id": check["id"], **first}
     if check["follow_up"] is not None and isinstance(observed, dict) and "state" in observed:
-        _, follow_up = observe(sandbox, files, observed["state"], check["follow_up"], deadline)
+        try:
+            _, follow_up = observe(sandbox, files, observed["state"], check["follow_up"], deadline)
+        except EngineError:
+            follow_up = {"status": "unevaluable", "reason": "runner_interruption",
+                         "observation_digest": None}
         outcome["follow_up"] = follow_up
         if outcome["status"] == "pass":
             outcome.update(status=follow_up["status"], reason=follow_up["reason"])
@@ -395,7 +402,7 @@ def apply_submission(record, entry, limits):
             tool_calls=usage["tool_calls"], wall_seconds=usage["wall_ms"] / 1000,
         )
     if entry["files"] is not None:
-        record.update(candidate_submissions=1, artifact_digest=digest(entry["files"]))
+        record.update(candidate_submissions=1, artifact_digest=entry["artifact_digest"])
     if compliance is False:
         record.update(disposition="policy_failure", failure_reason="external_policy_violation")
     elif usage is not None and (any(charges[key] > limit for key, limit in limits.items())
@@ -425,6 +432,8 @@ def evaluate_trial(record, files, state, suite, sandbox, limits, rate):
                 outcome = {"id": check["id"], "status": "unevaluable",
                            "reason": "runner_interruption", "observation_digest": None}
         record[CHECK_GROUPS[check["group"]]].append(outcome)
+        follow_up = outcome.get("follow_up", {})
+        interrupted = interrupted or follow_up.get("reason") == "runner_interruption"
         if check["critical"] and outcome["reason"] == "response_mismatch":
             record["critical_invariant_violations"].append(check["id"])
     elapsed = int((time.monotonic() - start) * 1000)
@@ -432,7 +441,7 @@ def evaluate_trial(record, files, state, suite, sandbox, limits, rate):
     statuses = {item["status"] for key in CHECK_GROUPS.values() for item in record[key]}
     if "timeout" in statuses:
         disposition = "timeout"
-    elif "unevaluable" in statuses:
+    elif interrupted or "unevaluable" in statuses:
         disposition = "unevaluable"
     elif "fail" in statuses:
         disposition = "rejected"
