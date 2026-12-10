@@ -1,0 +1,11 @@
+id	year	publication_type	authors	title	url	access_scope	relevance
+L1	1980	journal research	M. M. Lehman	Programs, life cycles, and laws of software evolution	https://ieeexplore.ieee.org/document/1456074	abstract and indexed excerpts	continuing change and environment
+L2	2003	journal review	M. M. Lehman; J. F. Ramil	Software evolution—Background, theory, practice	https://doi.org/10.1016/S0020-0190(03)00382-X	abstract	E-type scope and theory
+L3	2013 (online 2011)	journal empirical study	I. Neamtiu; G. Xie; J. Chen	Towards a better understanding of software evolution: an empirical study on open-source software	https://doi.org/10.1002/smr.564	abstract and indexed introduction	counterevidence and operational definitions
+L4	2005	position paper	D. Svetinovic; M. Godfrey	Software and Biological Evolution: Some Common Principles, Mechanisms, and a Definition	https://plg.uwaterloo.ca/~migod/papers/2005/iwpse05.pdf	extracted text sections 2–3	closest conceptual overlap
+L5	2012	position paper	L. Samuelis	Notes on the Parallels Between Biological and Software Evolution	https://ceur-ws.org/Vol-920/p129-samuelis.pdf	extracted text section 3	dissenting conceptual argument
+L6	1992	working paper	T. S. Ray	Evolution, Ecology and Optimization of Digital Organisms	https://tomray.me/pubs/	author abstract and indexed metadata	Tierra resource competition
+L7	2004	journal platform paper	C. Ofria; C. O. Wilke	Avida: A Software Platform for Research in Computational Evolutionary Biology	https://doi.org/10.1162/106454604773563612	abstract	controlled digital evolution
+L8	2003	journal empirical study	R. E. Lenski; C. Ofria; R. T. Pennock; C. Adami	The evolutionary origin of complex features	https://doi.org/10.1038/nature01568	abstract and figure descriptions	cumulative innovation in digital organisms
+L9	2016	workshop synthesis	T. Taylor et al.	Open-Ended Evolution: Perspectives from the OEE Workshop in York	https://doi.org/10.1162/artl_a_00210	abstract and author record	separate hallmarks from mechanisms
+L10	2019	journal methods paper	E. L. Dolson; A. E. Vostinar; M. J. Wiser; C. Ofria	The MODES Toolbox: Measurements of Open-Ended Dynamics in Evolving Systems	https://doi.org/10.1162/artl_a_00280	abstract and indexed introduction	measurement of open-ended dynamics
