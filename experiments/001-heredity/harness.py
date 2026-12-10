@@ -317,7 +317,8 @@ def validate_submissions(submissions, allocations, limits):
     for entry in submissions.values():
         exact_fields(entry, "disposition files artifact_digest usage prompt_digest policy_compliance "
                      "policy_violations", "submission")
-        require(entry["disposition"] in ("submitted", "timeout", "missing_candidate", "budget_exceeded"),
+        require(entry["disposition"] in ("submitted", "timeout", "missing_candidate",
+                                         "budget_exceeded", "not_run", "unevaluable"),
                 "invalid submission disposition")
         require(isinstance(entry["policy_violations"], list)
                 and all(isinstance(x, str) and x for x in entry["policy_violations"]),
