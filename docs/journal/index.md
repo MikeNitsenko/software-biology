@@ -10,3 +10,7 @@ A chronological record of hypotheses, revisions, experiments and disagreements. 
 ## 2026-12-10 — [From software engineering to software biology](2026-12-10-founding-note.html)
 
 Founding note. Why investigate hereditary software, what would falsify the idea, and why the first experiment should be small.
+
+## 2026-12-10 — [Founding essays: from abundance to cultivation](../essays/)
+
+Four exploratory essays make the reasoning behind the project accessible: temporary software, identity and heredity, software populations, and human-directed evolution. These are conceptual arguments, not experiment results.

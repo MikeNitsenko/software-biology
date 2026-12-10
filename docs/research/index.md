@@ -17,6 +17,10 @@ Each hypothesis has a stable identifier. Statuses: proposed, protocol-ready, run
 | H06 | Invariant stability | Track violations over ten sequential mutations | Proposed |
 | H07 | Diversity advantage | Change requirements after selecting candidates; compare equal budgets | Proposed |
 
+## Why these questions?
+
+The [founding essays](../essays/) explain the thought experiments and philosophical questions motivating H01–H07. They are deliberately exploratory; the hypotheses below remain subject to independent testing.
+
 ## AppGenome
 
 [Draft vocabulary and example](appgenome.html). H01 and H05 are the first targets. A genome is a hypothesis about what information is worth preserving, not a substitute for source code.
