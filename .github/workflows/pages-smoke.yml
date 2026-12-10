@@ -18,7 +18,8 @@ concurrency:
 
 jobs:
   public-smoke:
-    runs-on: ubuntu-latest
+    # Keep the runner OS within the pinned browser tooling's supported platforms.
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +30,7 @@ jobs:
           python-version: '3.12'
       - name: Install browser tooling
         run: |
-          python -m pip install playwright==1.52.0
+          python -m pip install playwright==1.65.3
           python -m playwright install --with-deps chromium
       - name: Verify the public site
         env:
