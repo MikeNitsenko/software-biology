@@ -12,6 +12,7 @@ from urllib.parse import urljoin, urlsplit, urldefrag
 from urllib.request import Request, urlopen
 
 from playwright.sync_api import sync_playwright
+from theseus_checks import check_theseus
 
 BASE = "https://mikenitsenko.github.io/software-biology/"
 EXPECTED = os.environ.get("EXPECTED_REVISION", "")
@@ -116,6 +117,11 @@ def run():
                 elif page.evaluate("document.documentElement.scrollWidth > innerWidth + 1"):
                     errors.append(f"Mobile horizontal overflow: {path}")
                 page.screenshot(path=str(EVIDENCE / (name + ".png")), full_page=True)
+            # PR baseline may still be the prior production version. Main must include P001.
+            if EXPECTED:
+                page.set_viewport_size({"width": 1440, "height": 1000})
+                check_theseus(page, BASE, EVIDENCE)
+                report["playground"] = "P001 interaction checks passed"
             browser.close()
         # Check the revision again to catch a deployment changing during the crawl.
         if EXPECTED:

@@ -11,6 +11,7 @@ This is an independent, early-stage research project, not a claim that software 
 - [Living research plan](RESEARCH_PLAN.md) and [working queue](research/QUEUE.md) — operating workflow and next steps
 - [Research agenda](docs/research/index.md) — falsifiable questions
 - [AppGenome](docs/research/appgenome.md) — provisional vocabulary and representation
+- [Playground](docs/playground/index.md) — interactive thought experiments
 - [Evolution Lab](docs/lab.md) — protocols and results
 - [Related work](docs/references.md) — scientific foundations
 - [Journal](docs/journal/index.md) — dated research notes
