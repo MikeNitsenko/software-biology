@@ -1,4 +1,4 @@
-"""Pinned Docker execution for E001 submissions on a disposable Linux runner."""
+"""Pinned Linux containers for E001 submissions."""
 
 from dataclasses import dataclass
 import json
@@ -12,6 +12,8 @@ import sys
 import tempfile
 import time
 import uuid
+
+from watchdog import TIMEOUT, WATCHDOG_ERROR
 
 
 class EngineError(RuntimeError):
@@ -94,19 +96,30 @@ def capture(process, deadline, output_bytes):
 
 
 class DockerSandbox:
-    def __init__(self, image, limits):
+    def __init__(self, image, limits, *, desktop=False):
         docker = shutil.which("docker")
-        if not docker or sys.platform != "linux":
-            raise EngineError("Docker is required on the approved Linux runner")
-        self.command = [docker, "--host", "unix:///var/run/docker.sock"]
+        if not docker:
+            raise EngineError("Docker is required on the approved runner")
+        if desktop:
+            socket = Path.home() / ".docker" / "run" / "docker.sock"
+            if sys.platform != "darwin" or not socket.is_socket():
+                raise EngineError("Docker Desktop mode needs the local macOS Docker Desktop socket")
+        else:
+            if sys.platform != "linux":
+                raise EngineError("use a Linux runner or explicitly select macOS Docker Desktop")
+            socket = Path("/var/run/docker.sock")
+        self.command = [docker, "--host", f"unix://{socket}"]
         self.env = {"PATH": os.defpath, "HOME": "/nonexistent", "LANG": "C.UTF-8"}
         self.image = image
         self.limits = limits
+        self.watchdog = Path(__file__).with_name("watchdog.py").read_text(encoding="utf-8")
         info = json.loads(self.control("info", "--format", "{{json .}}").stdout)
         flags = ("MemoryLimit", "SwapLimit", "CpuCfsQuota", "PidsLimit")
-        if (info.get("OSType") != "linux" or not all(info.get(flag) for flag in flags)
-                or "name=seccomp,profile=builtin" not in (info.get("SecurityOptions") or [])):
-            raise EngineError("Docker must support resource limits and its built-in seccomp profile")
+        security = info.get("SecurityOptions") or []
+        seccomp = (any(option.startswith("name=seccomp,") for option in security) if desktop
+                   else "name=seccomp,profile=builtin" in security)
+        if info.get("OSType") != "linux" or not all(info.get(flag) for flag in flags) or not seccomp:
+            raise EngineError("Docker must provide Linux, seccomp and resource limits")
         config = json.loads(self.control("image", "inspect", "--format", "{{json .Config}}", image).stdout)
         if config.get("Volumes") or config.get("Healthcheck"):
             raise EngineError("the pinned runtime must have no volumes or healthcheck")
@@ -123,13 +136,16 @@ class DockerSandbox:
             raise EngineError(f"Docker {args[0]} failed on the isolated runner")
         return result
 
-    def create_args(self, name, source):
+    def create_args(self, name, source, deadline):
         limits = self.limits
         memory = f"{limits.memory_mib}m"
+        remaining_ms = max(0, int((deadline - time.monotonic()) * 1000))
+        expires_ms = time.time_ns() // 1_000_000 + remaining_ms
         return [
             "create", "--name", name, "--label", "org.software-biology.e001=true",
-            "--pull=never", "--interactive", "--init", "--network=none", "--ipc=none",
+            "--pull=never", "--interactive", "--init=false", "--network=none", "--ipc=none",
             "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges:true",
+            "--security-opt=seccomp=builtin",
             "--user=65534:65534", "--workdir=/submission",
             "--env=HOME=/tmp", "--env=LANG=C.UTF-8",
             f"--memory={memory}", f"--memory-swap={memory}",
@@ -138,15 +154,15 @@ class DockerSandbox:
             f"--tmpfs=/tmp:rw,noexec,nosuid,nodev,size={limits.scratch_mib}m,mode=1777",
             f"--mount=type=bind,source={source},target=/submission,readonly",
             "--entrypoint=/usr/local/bin/python", self.image,
-            "-E", "-s", "-B", "/submission/main.py",
+            "-I", "-S", "-B", "-c", self.watchdog, str(expires_ms), str(remaining_ms),
         ]
 
     def run(self, files, payload, deadline):
         validate_files(files, self.limits.bundle_bytes)
         name = f"e001-{uuid.uuid4().hex}"
         with tempfile.TemporaryDirectory(prefix="e001-candidate-") as directory:
-            root = Path(directory)
-            if "," in directory:
+            root = Path(directory).resolve()
+            if "," in str(root):
                 raise EngineError("Docker staging path must not contain a comma")
             root.chmod(0o755)
             for relative, contents in files.items():
@@ -158,7 +174,7 @@ class DockerSandbox:
             if time.monotonic() >= deadline:
                 return Execution("timeout", reason="evaluation_wall_limit")
             try:
-                self.control(*self.create_args(name, directory),
+                self.control(*self.create_args(name, root, deadline),
                              timeout=min(10, max(0.001, deadline - time.monotonic())))
                 return self.attach(name, payload, deadline)
             finally:
@@ -197,6 +213,10 @@ class DockerSandbox:
             raise EngineError("Docker did not complete the candidate invocation")
         if state.get("OOMKilled"):
             return Execution("fail", reason="evaluation_memory_limit")
+        if state.get("ExitCode") == TIMEOUT:
+            return Execution("timeout", reason="evaluation_wall_limit")
+        if state.get("ExitCode") == WATCHDOG_ERROR:
+            raise EngineError("container watchdog could not verify isolation or start the candidate")
         if state.get("ExitCode") != 0:
             return Execution("fail", reason="candidate_exit")
         if process.returncode != 0:

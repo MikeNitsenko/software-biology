@@ -458,7 +458,7 @@ def evaluate_trial(record, files, state, suite, sandbox, limits, rate):
     return interrupted
 
 
-def evaluate(manifest, suites, submissions, output, approved_digest):
+def evaluate(manifest, suites, submissions, output, approved_digest, *, docker_desktop=False):
     """Evaluate the batch once and persist one record for every planned allocation."""
     frozen = plan(manifest)
     require(approved_digest == frozen["trial_manifest_digest"], "approved manifest digest mismatch")
@@ -487,7 +487,7 @@ def evaluate(manifest, suites, submissions, output, approved_digest):
         else:
             if sandbox is None:
                 try:
-                    sandbox = DockerSandbox(manifest["image"], limits)
+                    sandbox = DockerSandbox(manifest["image"], limits, desktop=docker_desktop)
                 except EngineError:
                     stopped = True
                     record.update(disposition="unevaluable", failure_reason="runner_preflight_failed")
@@ -516,6 +516,8 @@ def main():
             sub.add_argument("--submissions", type=Path, required=True)
             sub.add_argument("--output", type=Path, required=True)
             sub.add_argument("--approved-manifest-digest", required=True)
+            sub.add_argument("--docker-desktop", action="store_true",
+                             help="use the local macOS Docker Desktop Unix socket")
     args = parser.parse_args()
     try:
         manifest = read_json(args.manifest)
@@ -525,7 +527,7 @@ def main():
             prepare(manifest, args.allocation_id, args.output)
         else:
             evaluate(manifest, read_json(args.suites), read_json(args.submissions), args.output,
-                     args.approved_manifest_digest)
+                     args.approved_manifest_digest, docker_desktop=args.docker_desktop)
     except (ValueError, TypeError, OSError, EngineError) as exc:
         parser.exit(1, f"E001: {exc}\n")
 
