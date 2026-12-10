@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright, expect
 from theseus_checks import check_theseus
 from population_checks import check_population
 from garden_checks import check_garden
+from genome_checks import check_genome
 
 def main():
     evidence = Path("preview-evidence")
@@ -38,6 +39,7 @@ def main():
                 check_theseus(page, base, evidence)
                 check_population(page, base, evidence)
                 check_garden(page, base, evidence)
+                check_genome(page, base, evidence)
                 assert not errors, errors
                 browser.close()
         finally:

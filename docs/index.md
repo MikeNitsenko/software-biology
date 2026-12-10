@@ -30,6 +30,8 @@ As AI lowers the cost of creating and modifying software, the challenge may shif
 
 <div class="playground-feature"><span class="eyebrow">Interactive computational model · P003</span><h2>The Software Garden</h2><p>Build, validate and recycle software with a finite resource budget. Can feedback-driven governance outperform fixed rules?</p><a class="play-button" href="{{ '/playground/software-garden.html' | relative_url }}">Enter the garden →</a></div>
 
+<div class="playground-feature"><span class="eyebrow">Executable inheritance fixture · P004</span><h2>AppGenome Explorer</h2><p>Create descendants, inspect their promises, and run the same independent behavioral tests against every variant.</p><a class="play-button" href="{{ '/playground/appgenome-explorer.html' | relative_url }}">Explore inheritance →</a></div>
+
 [Visit the Playground]({{ '/playground/' | relative_url }}).
 
 ## From ideas to experiments

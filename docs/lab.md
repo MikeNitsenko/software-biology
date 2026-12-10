@@ -17,6 +17,8 @@ The first fixture uses a small pizza-order scoring program. Multiple implementat
 
 [Protocol and fixture source](https://github.com/MikeNitsenko/software-biology/tree/main/experiments/001-heredity)
 
+The [AppGenome Explorer]({{ '/playground/appgenome-explorer.html' | relative_url }}) provides a related browser-based JavaScript fixture with branching, migration and declaration checks. It is separate from the Python E001 fixture and is not the controlled agent study.
+
 ## Evidence policy
 
 Record task ID, source revision, model and agent versions, prompts, configuration, trial seed where available, token accounting, wall time, cost, and independent test outcomes. Never omit failed trials. Keep evaluation code outside candidate write access. Publish redacted artifacts, not secrets or personal data. Use synthetic tasks to reduce contamination; separately report any uncertainty about prior exposure.
