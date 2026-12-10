@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 
 from playwright.sync_api import sync_playwright
 from theseus_checks import check_theseus
+from population_checks import check_population
 
 BASE = "https://mikenitsenko.github.io/software-biology/"
 EXPECTED = os.environ.get("EXPECTED_REVISION", "")
@@ -121,7 +122,8 @@ def run():
             if EXPECTED:
                 page.set_viewport_size({"width": 1440, "height": 1000})
                 check_theseus(page, BASE, EVIDENCE)
-                report["playground"] = "P001 interaction checks passed"
+                check_population(page, BASE, EVIDENCE)
+                report["playground"] = "P001 and P002 interaction checks passed"
             browser.close()
         # Check the revision again to catch a deployment changing during the crawl.
         if EXPECTED:

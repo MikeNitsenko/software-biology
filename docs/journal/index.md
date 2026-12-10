@@ -18,3 +18,7 @@ Four exploratory essays make the reasoning behind the project accessible: tempor
 ## 2026-12-10 — [Playground P001: The Ship of Theseus]({{ '/playground/ship-of-theseus.html' | relative_url }})
 
 An interactive model exploring five kinds of software identity. An illustration, not an empirical study.
+
+## 2026-12-10 — [Playground P002: Software populations]({{ '/playground/software-populations.html' | relative_url }})
+
+A deterministic toy model of diversity and selection under changing environments, with explicit costs and equal mutation budgets.

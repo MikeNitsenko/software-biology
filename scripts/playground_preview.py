@@ -7,6 +7,7 @@ import tempfile
 import threading
 from playwright.sync_api import sync_playwright, expect
 from theseus_checks import check_theseus
+from population_checks import check_population
 
 def main():
     evidence = Path("preview-evidence")
@@ -34,6 +35,7 @@ def main():
                 expect(page.get_by_role("heading", name="When does an application stop being itself?")).to_be_visible()
                 assert page.evaluate("Array.from(document.styleSheets).some(s => s.href && s.href.endsWith('/assets/site.css'))")
                 check_theseus(page, base, evidence)
+                check_population(page, base, evidence)
                 assert not errors, errors
                 browser.close()
         finally:
