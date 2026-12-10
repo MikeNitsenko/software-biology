@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /build-info.json
+---
+{"revision": {{ site.github.build_revision | jsonify }}}
