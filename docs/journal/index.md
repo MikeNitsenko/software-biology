@@ -30,3 +30,7 @@ A finite lifecycle model comparing generation, validation and retirement under r
 ## 2026-12-10 — [Playground P004: AppGenome Explorer]({{ '/playground/appgenome-explorer.html' | relative_url }})
 
 An executable inheritance fixture with independent behavioral tests, state migration, declaration policy and branching provenance. Not an AI-agent study.
+
+## 2026-12-10 — [R01.1: Foundations of software evolution]({{ '/research/foundations.html' | relative_url }})
+
+A targeted literature review, including direct prior work and counterarguments. Narrows our research question without changing hypothesis status.

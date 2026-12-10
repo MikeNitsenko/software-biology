@@ -21,6 +21,10 @@ Each hypothesis has a stable identifier. Statuses: proposed, protocol-ready, run
 
 The [founding essays](../essays/) explain the thought experiments and philosophical questions motivating H01–H07. They are deliberately exploratory; the hypotheses below remain subject to independent testing.
 
+## Scientific literature
+
+- [R01.1 — Software was evolving long before AI](foundations.html): ten foundational publications, direct conceptual overlap, counterevidence, and implications for the experimental design.
+
 ## AppGenome
 
 [Draft vocabulary and example](appgenome.html). H01 and H05 are the first targets. A genome is a hypothesis about what information is worth preserving, not a substitute for source code.

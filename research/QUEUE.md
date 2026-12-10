@@ -4,7 +4,7 @@ Living, reviewable queue. Read RESEARCH_PLAN.md first. Status: ready, proposed, 
 
 | ID | Status | Deliverable | Issue / dependency |
 |---|---|---|---|
-| R01.1 | ready | Map foundational software evolution and artificial life literature; annotated note with limits of analogy | #2 |
+| R01.1 | done | Map foundational software evolution and artificial life literature; [reviewed note and source register](../docs/research/foundations.md) (maintainer acceptance of this PR completes the deliverable) | #2 |
 | R01.2 | ready | Survey evolutionary programming, quality diversity, open-endedness, AI-driven code evolution and strong simple baselines | #2 |
 | R01.3 | ready | Survey software product lines, feature models, contracts, provenance and semantic equivalence; identify overlap with AppGenome | #2 |
 | R02.1 | proposed | Draft conceptual paper with definitions, objections and explicit research boundaries | R01.1–R01.3 |
