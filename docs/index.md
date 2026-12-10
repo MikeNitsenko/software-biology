@@ -7,7 +7,22 @@ title: Home
 <h1>What if software evolves instead of being built?</h1>
 <p class="lede">Exploring heredity, variation, selection and adaptation in an age of abundant machine intelligence.</p>
 
-As AI lowers the cost of producing software, the challenge may shift from writing individual programs to preserving useful behavior, organizing variation and managing populations of related applications. We investigate this possibility without assuming it is inevitable or desirable.
+Imagine a group of friends asking an AI to create a tiny game for one evening. The next day, someone takes the same game and changes its rules. Another person borrows a mechanic and uses it somewhere else. What survives these transformations? When should we preserve a version, and when should we let it disappear?
+
+As AI lowers the cost of creating and modifying software, the challenge may shift from writing individual programs to preserving useful behavior, organizing variation and managing populations of related applications. Software Biology is an open inquiry into that possibility, not a claim that software is alive.
+
+## Start with the ideas
+
+<div class="essay-list">
+<article><span class="eyebrow">Essay 01 · Software abundance</span><h2><a href="{{ '/essays/software-abundance.html' | relative_url }}">When software stops being scarce</a></h2><p>What if applications become messages, interfaces become temporary, and the data outlives them?</p></article>
+<article><span class="eyebrow">Essay 02 · Identity</span><h2><a href="{{ '/essays/software-identity.html' | relative_url }}">The Ship of Theseus, but made of software</a></h2><p>What makes an application the same application after every line of code is replaced?</p></article>
+<article><span class="eyebrow">Essay 03 · Evolution</span><h2><a href="{{ '/essays/software-populations.html' | relative_url }}">What if software comes in species?</a></h2><p>A capybara pizza game, a family of derivatives, and the value of diversity.</p></article>
+<article><span class="eyebrow">Essay 04 · Governance</span><h2><a href="{{ '/essays/software-garden.html' | relative_url }}">Should we cultivate software or let it evolve?</a></h2><p>Why the most successful digital artifact might not be the most useful one.</p></article>
+</div>
+
+[Explore all essays and join the discussion]({{ '/essays/' | relative_url }}).
+
+## From ideas to experiments
 
 <div class="cards">
   <section class="card"><h3><a href="{{ '/research/appgenome.html' | relative_url }}">AppGenome</a></h3><p>What information must survive a change of implementation?</p></section>
@@ -16,7 +31,7 @@ As AI lowers the cost of producing software, the challenge may shift from writin
   <section class="card"><h3><a href="{{ '/manifesto.html' | relative_url }}#the-software-garden">Software Garden</a></h3><p>Human-directed adaptation within explicit limits.</p></section>
 </div>
 
-## Start here
+## Research, evidence and participation
 
 Read the [manifesto](manifesto.html), explore the [research questions](research/), or inspect the [first experimental protocol](lab.html). The [journal](journal/) records revisions and findings. We publish failures as well as successes.
 

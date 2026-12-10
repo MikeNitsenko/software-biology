@@ -6,6 +6,7 @@ What happens when software becomes cheap to generate, modify, and reproduce? Can
 
 This is an independent, early-stage research project, not a claim that software is alive or that a new standard is necessary. We welcome criticism, replication and negative results.
 
+- [Founding essays](docs/essays/index.md) — accessible arguments and thought experiments behind the research
 - [Manifesto](docs/manifesto.md) — scope and principles
 - [Living research plan](RESEARCH_PLAN.md) and [working queue](research/QUEUE.md) — operating workflow and next steps
 - [Research agenda](docs/research/index.md) — falsifiable questions
