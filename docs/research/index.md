@@ -27,6 +27,8 @@ The [founding essays](../essays/) explain the thought experiments and philosophi
 
 - [R01.2 — Evolution is a strategy, not a guarantee](evolutionary-search.html): established search methods, diversity, recent counterevidence and stronger experimental controls.
 
+- [R01.3 — Does software need a genome?](contracts-and-heredity.html): existing representations, modern spec-driven development, a field-by-field audit and an information-matched example.
+
 ## AppGenome
 
 [Draft vocabulary and example](appgenome.html). H01 and H05 are the first targets. A genome is a hypothesis about what information is worth preserving, not a substitute for source code.

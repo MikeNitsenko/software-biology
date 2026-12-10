@@ -31,6 +31,10 @@ The machine-readable example used in E001 lives beside its fixture. The fixture 
 
 <div class="playground-feature"><span class="eyebrow">Try it yourself / P004</span><h2>Can a descendant keep its promises?</h2><p>Run the same independent behavioral and migration tests against four hand-written variants. See how declarations and observed outcomes can diverge.</p><a class="play-button" href="{{ '/playground/appgenome-explorer.html' | relative_url }}">Open AppGenome Explorer →</a></div>
 
+## Compare with existing approaches
+
+The [R01.3 literature review](contracts-and-heredity.html) maps the draft fields to existing contracts, feature models, schemas, provenance and policies. A new format is not assumed to be necessary; a minimal reference profile is a candidate for study, not an approved revision of 0.1.
+
 ## Open questions
 
 - Which fields add information beyond a README and test suite?
