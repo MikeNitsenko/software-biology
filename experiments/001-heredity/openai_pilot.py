@@ -67,7 +67,8 @@ def configuration_digest(config):
 
 def estimate(manifest, config):
     frozen = plan(manifest)
-    require(manifest["phase"] == "pilot", "this adapter supports only pilot manifests")
+    require(manifest["phase"] in ("pilot", "confirmatory"),
+            "generation requires a pilot or confirmatory manifest")
     require(manifest["agent"] == ADAPTER, "manifest selects a different adapter")
     require(manifest["configuration_digest"] == configuration_digest(config),
             "adapter settings or rate card do not match the frozen manifest")
