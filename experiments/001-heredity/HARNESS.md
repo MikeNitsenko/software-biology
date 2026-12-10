@@ -18,7 +18,7 @@ The manifest contains:
 | protocol_revision, phase, schedule_seed, replicates | Frozen protocol revision, fixture/pilot/confirmatory phase, scheduling seed and three replicates. |
 | image, model, agent, configuration_digest, policy_revision | Common digest-pinned Linux Python image and pinned adapter and policy identifiers. |
 | agent_limits | Shared tokens, cost_microusd, tool_calls and wall_ms caps. |
-| evaluator_limits | Shared wall_ms for an entire trial's evaluation, and per-process-set memory_mib, cpu_millis, pids, scratch_mib, output_bytes and bundle_bytes. |
+| evaluator_limits | Shared wall_ms for an entire trial's evaluation, optional startup_ms and execution_ms for each fresh container, and per-process-set memory_mib, cpu_millis, pids, scratch_mib, output_bytes and bundle_bytes. |
 | evaluator_rate_microusd_per_second | Approved operating rate for evaluator wall time. Keep authoring, maintenance and pilot costs in the separate protocol ledger. |
 | tasks | Each task supplies id, application, kind (rewrite, feature or state), source_revision, files, initial_state, markdown, appgenome, suite_digest, h01_rewrite and migration_required. Put common task instructions and public tests among files. |
 
@@ -41,6 +41,8 @@ The submission JSON is keyed by allocation ID and contains at most one terminal 
 The container calls main.py with one JSON line on standard input containing initial_state and input. It must return one JSON object on standard output. That object contains observations and, for migrations, the exported state that the next process will consume. The evaluator compares exact canonical JSON outside the container. Candidate code sees its current input but receives no suite file, expected output, verdict, other case, or receipt. This interface supports explicit JSON checkpoints for Python synthetic tasks.
 
 Evaluation checks the suite and submitted artifact hashes, budget and authorization digest before launch. It records checks in all applicable groups until the common evaluator deadline or an infrastructure stop. Each allocation gets one JSON record, including missing, failed or unevaluable submissions. The output directory must be new. Records are initialized before execution starts and updated atomically, so an interruption preserves the allocated denominator and available usage. The implementation performs one evaluation attempt and stops the batch on runner failures. Retain the frozen inputs and record files together for provenance.
+
+Set `startup_ms` and `execution_ms` together. Their sum must fit within `wall_ms`. Startup covers staging, Docker launch and the watchdog's isolation checks. The unprivileged watchdog emits a readiness prefix before starting candidate code and enforces `execution_ms` from that point. The coordinator consumes the prefix before reading the candidate's response. A startup deadline marks the check `runner_startup_timeout`, makes the trial unevaluable and stops the batch. A candidate execution deadline marks the check `candidate_execution_limit`. The whole-trial wall limit remains in force and the evaluator records elapsed time, including setup and cleanup, for costing. Choose the whole-trial allowance for the full sequence of checks. Existing manifests with neither optional field use the whole-trial deadline alone.
 
 ## Runner requirements
 

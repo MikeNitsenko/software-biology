@@ -363,8 +363,8 @@ def check_candidate(sandbox, files, state, check, deadline):
     if check["follow_up"] is not None and isinstance(observed, dict) and "state" in observed:
         try:
             _, follow_up = observe(sandbox, files, observed["state"], check["follow_up"], deadline)
-        except EngineError:
-            follow_up = {"status": "unevaluable", "reason": "runner_interruption",
+        except EngineError as exc:
+            follow_up = {"status": "unevaluable", "reason": exc.reason,
                          "observation_digest": None}
         outcome["follow_up"] = follow_up
         if outcome["status"] == "pass":
@@ -428,21 +428,23 @@ def evaluate_trial(record, files, state, suite, sandbox, limits, rate):
         else:
             try:
                 outcome = check_candidate(sandbox, files, state, check, deadline)
-            except EngineError:
+            except EngineError as exc:
                 interrupted = True
                 outcome = {"id": check["id"], "status": "unevaluable",
-                           "reason": "runner_interruption", "observation_digest": None}
+                           "reason": exc.reason, "observation_digest": None}
         record[CHECK_GROUPS[check["group"]]].append(outcome)
         follow_up = outcome.get("follow_up", {})
-        interrupted = interrupted or follow_up.get("reason") == "runner_interruption"
+        interrupted = interrupted or follow_up.get("reason") in ("runner_interruption", "runner_startup_timeout")
         if check["critical"] and outcome["reason"] == "response_mismatch":
             record["critical_invariant_violations"].append(check["id"])
     elapsed = int((time.monotonic() - start) * 1000)
     record.update(evaluation_wall_ms=elapsed, evaluation_cost_usd=(elapsed * rate + 999) // 1000 / 1e6)
     statuses = {item["status"] for key in CHECK_GROUPS.values() for item in record[key]}
-    if "timeout" in statuses:
+    if interrupted:
+        disposition = "unevaluable"
+    elif "timeout" in statuses:
         disposition = "timeout"
-    elif interrupted or "unevaluable" in statuses:
+    elif "unevaluable" in statuses:
         disposition = "unevaluable"
     elif "fail" in statuses:
         disposition = "rejected"

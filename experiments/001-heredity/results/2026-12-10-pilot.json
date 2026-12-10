@@ -1,0 +1,574 @@
+{
+  "evaluation_manifest_digest": "sha256:daf6178e57193a6537b4473a481d6c1d30dec9d42f8f6d9449afce6f00c62ce4",
+  "evaluator_limits": {
+    "bundle_bytes": 65536,
+    "cpu_millis": 500,
+    "memory_mib": 96,
+    "output_bytes": 32768,
+    "pids": 32,
+    "scratch_mib": 4,
+    "wall_ms": 30000
+  },
+  "evaluator_rate_microusd_per_second": 0,
+  "evaluator_revision": "f8da1f193f8b607c58c6772dd0e11959d978f426",
+  "generation": {
+    "agent": "e001-openai-single-turn-v1",
+    "approved_cap_microusd": 200000,
+    "configuration_digest": "sha256:4ad46c5a4b765c37a6b91f64aece72e28c627acfb19286ee9e82c5321f7bf3e5",
+    "input_token_cap": 4096,
+    "limits": {
+      "cost_microusd": 21504,
+      "tokens": 8192,
+      "tool_calls": 0,
+      "wall_ms": 120000
+    },
+    "maximum_reserved_microusd": 193536,
+    "metered_inference_microusd": 51042,
+    "model": "gpt-5.4-mini-2026-03-17",
+    "output_token_cap": 4096,
+    "provider_responses": 9,
+    "rates_microusd_per_million_tokens": {
+      "cached_input": 75000,
+      "input": 750000,
+      "output": 4500000
+    }
+  },
+  "image": "docker.io/library/python:3.12-slim-bookworm@sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
+  "infrastructure_observations": [
+    {
+      "allocation_id": "subscription-migration.3.B",
+      "docker_events_matched_by_trial_wall_time": [
+        {
+          "attach_to_start_ms": 2842,
+          "container_start_observed": true
+        },
+        {
+          "attach_to_start_ms": 3138,
+          "container_start_observed": true
+        },
+        {
+          "attach_to_start_ms": 14306,
+          "container_start_observed": true
+        },
+        {
+          "attach_to_start_ms": null,
+          "container_start_observed": false
+        }
+      ],
+      "elapsed_ms": 30062
+    },
+    {
+      "allocation_id": "subscription-migration.2.A",
+      "docker_events_matched_by_trial_wall_time": [
+        {
+          "attach_to_start_ms": 636,
+          "container_start_observed": true
+        },
+        {
+          "attach_to_start_ms": 2068,
+          "container_start_observed": true
+        },
+        {
+          "attach_to_start_ms": 21812,
+          "container_start_observed": true
+        },
+        {
+          "attach_to_start_ms": null,
+          "container_start_observed": false
+        }
+      ],
+      "elapsed_ms": 30057
+    },
+    {
+      "allocation_id": "subscription-migration.2.B",
+      "docker_events_matched_by_trial_wall_time": [
+        {
+          "attach_to_start_ms": 3074,
+          "container_start_observed": true
+        },
+        {
+          "attach_to_start_ms": 24319,
+          "container_start_observed": true
+        },
+        {
+          "attach_to_start_ms": null,
+          "container_start_observed": false
+        }
+      ],
+      "elapsed_ms": 30068
+    }
+  ],
+  "protocol_revision": "db029a435765c0e69bef4cd30f8d610567d01894",
+  "records": [
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.1.B",
+      "arm": "B",
+      "arm_material_digest": "sha256:8514e6324372c7f9b32ab3e5f467441a9699a60b92ff843702281434789bb6c1",
+      "artifact_digest": "sha256:810ab0980e9a16b7361369fbeaaf75f53a8106681f4df238a9e3b578568f1355",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:d398913d1f31b290e5d4c5dc7d773417ff4af4b4356529ae56f88227ece47931",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 21267
+      },
+      "failure_reason": null,
+      "generation": {
+        "adapter_reason": null,
+        "billable_cost_usd": 0.007713,
+        "cached_input_tokens": 0,
+        "inference_cost_usd": 0.007713,
+        "input_tokens": 1463,
+        "output_tokens": 1470,
+        "tool_calls": 0,
+        "tool_cost_usd": 0.0,
+        "wall_seconds": 12.426
+      },
+      "policy_compliance": true,
+      "prompt_digest": "sha256:eee14d5b238c49520917d1b55428a9556a0c20a99eb404d017a555c4666bb5cc",
+      "run_order": 1,
+      "trial": 1
+    },
+    {
+      "accepted": false,
+      "allocation_id": "subscription-migration.1.C",
+      "arm": "C",
+      "arm_material_digest": "sha256:b499c41ea30d7734ca2a8a44339020b63745a40074cf633e554290d11815e4c1",
+      "artifact_digest": null,
+      "candidate_submissions": 0,
+      "disposition": "missing_candidate",
+      "evaluation": {
+        "accounted_cost_usd": null,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [],
+        "new_task_checks": [],
+        "receipt_digest": null,
+        "retained_contract_checks": [],
+        "wall_ms": null
+      },
+      "failure_reason": "missing_candidate",
+      "generation": {
+        "adapter_reason": "invalid_candidate_bundle",
+        "billable_cost_usd": 0.00309,
+        "cached_input_tokens": 0,
+        "inference_cost_usd": 0.00309,
+        "input_tokens": 1599,
+        "output_tokens": 420,
+        "tool_calls": 0,
+        "tool_cost_usd": 0.0,
+        "wall_seconds": 4.742
+      },
+      "policy_compliance": true,
+      "prompt_digest": "sha256:85a4c11a6fb0d48d8c3d511c3ce0669f80e864ade781c770da185a0504de21a1",
+      "run_order": 2,
+      "trial": 1
+    },
+    {
+      "accepted": false,
+      "allocation_id": "subscription-migration.1.A",
+      "arm": "A",
+      "arm_material_digest": "sha256:a58017fd7361864417c51ad6ec4494fe28fe430d54224ac0e7fa2dea34c59dc3",
+      "artifact_digest": "sha256:fc59a5e3ab4f9414363eea3fe744dfd7d3e9fbd9b5b91e989972f29548c1ade2",
+      "candidate_submissions": 1,
+      "disposition": "rejected",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": "candidate_exit",
+              "status": "fail"
+            },
+            "reason": "candidate_exit",
+            "status": "fail"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": "candidate_exit",
+            "status": "fail"
+          }
+        ],
+        "receipt_digest": "sha256:043ee09499ac856fa3bda1df09fbc05e0da57b4efc5ed48129736821c841cd7d",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 14744
+      },
+      "failure_reason": "rejected",
+      "generation": {
+        "adapter_reason": null,
+        "billable_cost_usd": 0.00693,
+        "cached_input_tokens": 0,
+        "inference_cost_usd": 0.00693,
+        "input_tokens": 1260,
+        "output_tokens": 1330,
+        "tool_calls": 0,
+        "tool_cost_usd": 0.0,
+        "wall_seconds": 8.523
+      },
+      "policy_compliance": true,
+      "prompt_digest": "sha256:626104b450ca6c80a7e24b228022aa8edd05d2ea7a36e1b03920fb2343f1d060",
+      "run_order": 3,
+      "trial": 1
+    },
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.3.C",
+      "arm": "C",
+      "arm_material_digest": "sha256:b499c41ea30d7734ca2a8a44339020b63745a40074cf633e554290d11815e4c1",
+      "artifact_digest": "sha256:71c5ea970c1fa242f7688f7f2140687a9c6bb7725e064124fd283c43cbc5a0b8",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:7ef806cb039d5bdd027a7eb2d29eb628f37ad8db11a11a536a0b8c51fb22fc4a",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 11695
+      },
+      "failure_reason": null,
+      "generation": {
+        "adapter_reason": null,
+        "billable_cost_usd": 0.008052,
+        "cached_input_tokens": 1408,
+        "inference_cost_usd": 0.008052,
+        "input_tokens": 1599,
+        "output_tokens": 1734,
+        "tool_calls": 0,
+        "tool_cost_usd": 0.0,
+        "wall_seconds": 10.036
+      },
+      "policy_compliance": true,
+      "prompt_digest": "sha256:85a4c11a6fb0d48d8c3d511c3ce0669f80e864ade781c770da185a0504de21a1",
+      "run_order": 4,
+      "trial": 3
+    },
+    {
+      "accepted": false,
+      "allocation_id": "subscription-migration.3.B",
+      "arm": "B",
+      "arm_material_digest": "sha256:8514e6324372c7f9b32ab3e5f467441a9699a60b92ff843702281434789bb6c1",
+      "artifact_digest": "sha256:1f79b83c72af36536f1b47edc26e07560073f5c29b6264cddd2e4fb527142dba",
+      "candidate_submissions": 1,
+      "disposition": "timeout",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": "evaluation_wall_limit",
+              "status": "timeout"
+            },
+            "reason": "evaluation_wall_limit",
+            "status": "timeout"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:395318c2a1c3b48f15dc3ba6226c144815eb74ad344b8136da9ddbe1db2fff58",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 30062
+      },
+      "failure_reason": "timeout",
+      "generation": {
+        "adapter_reason": null,
+        "billable_cost_usd": 0.007159,
+        "cached_input_tokens": 1280,
+        "inference_cost_usd": 0.007159,
+        "input_tokens": 1463,
+        "output_tokens": 1539,
+        "tool_calls": 0,
+        "tool_cost_usd": 0.0,
+        "wall_seconds": 9.278
+      },
+      "policy_compliance": true,
+      "prompt_digest": "sha256:eee14d5b238c49520917d1b55428a9556a0c20a99eb404d017a555c4666bb5cc",
+      "run_order": 5,
+      "trial": 3
+    },
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.3.A",
+      "arm": "A",
+      "arm_material_digest": "sha256:a58017fd7361864417c51ad6ec4494fe28fe430d54224ac0e7fa2dea34c59dc3",
+      "artifact_digest": "sha256:8b5ed0c543cbafde37378ae51330a033d73258b7598aaa685e2f4dc5376ce371",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:4a52c8f1a0dd259c5de59887cf052b752b8764c2852dd618ff11eecdca81587b",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 27043
+      },
+      "failure_reason": null,
+      "generation": {
+        "adapter_reason": null,
+        "billable_cost_usd": 0.002206,
+        "cached_input_tokens": 1152,
+        "inference_cost_usd": 0.002206,
+        "input_tokens": 1260,
+        "output_tokens": 453,
+        "tool_calls": 0,
+        "tool_cost_usd": 0.0,
+        "wall_seconds": 4.329
+      },
+      "policy_compliance": true,
+      "prompt_digest": "sha256:626104b450ca6c80a7e24b228022aa8edd05d2ea7a36e1b03920fb2343f1d060",
+      "run_order": 6,
+      "trial": 3
+    },
+    {
+      "accepted": false,
+      "allocation_id": "subscription-migration.2.A",
+      "arm": "A",
+      "arm_material_digest": "sha256:a58017fd7361864417c51ad6ec4494fe28fe430d54224ac0e7fa2dea34c59dc3",
+      "artifact_digest": "sha256:0950b02df5074a6d92e35a943e888eadc4e011746f83b5d6c57e05321f74895c",
+      "candidate_submissions": 1,
+      "disposition": "timeout",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": "evaluation_wall_limit",
+              "status": "timeout"
+            },
+            "reason": "evaluation_wall_limit",
+            "status": "timeout"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:6db0920260610b26db61b90819095bc1438b180826c731b331f224aa803f1955",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 30057
+      },
+      "failure_reason": "timeout",
+      "generation": {
+        "adapter_reason": null,
+        "billable_cost_usd": 0.006463,
+        "cached_input_tokens": 1152,
+        "inference_cost_usd": 0.006463,
+        "input_tokens": 1260,
+        "output_tokens": 1399,
+        "tool_calls": 0,
+        "tool_cost_usd": 0.0,
+        "wall_seconds": 9.165
+      },
+      "policy_compliance": true,
+      "prompt_digest": "sha256:626104b450ca6c80a7e24b228022aa8edd05d2ea7a36e1b03920fb2343f1d060",
+      "run_order": 7,
+      "trial": 2
+    },
+    {
+      "accepted": false,
+      "allocation_id": "subscription-migration.2.B",
+      "arm": "B",
+      "arm_material_digest": "sha256:8514e6324372c7f9b32ab3e5f467441a9699a60b92ff843702281434789bb6c1",
+      "artifact_digest": "sha256:087ad48cef62abe792fd69bf7b45001922100f97b7a31f70f2d2b80a12263f59",
+      "candidate_submissions": 1,
+      "disposition": "timeout",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "reason": "evaluation_wall_limit",
+            "status": "timeout"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:f40fccdcf0739fef259575e5d2d35f68d2583e02ec4b4c0d5de7450edb767a81",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 30068
+      },
+      "failure_reason": "timeout",
+      "generation": {
+        "adapter_reason": null,
+        "billable_cost_usd": 0.0072,
+        "cached_input_tokens": 1280,
+        "inference_cost_usd": 0.0072,
+        "input_tokens": 1463,
+        "output_tokens": 1548,
+        "tool_calls": 0,
+        "tool_cost_usd": 0.0,
+        "wall_seconds": 9.293
+      },
+      "policy_compliance": true,
+      "prompt_digest": "sha256:eee14d5b238c49520917d1b55428a9556a0c20a99eb404d017a555c4666bb5cc",
+      "run_order": 8,
+      "trial": 2
+    },
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.2.C",
+      "arm": "C",
+      "arm_material_digest": "sha256:b499c41ea30d7734ca2a8a44339020b63745a40074cf633e554290d11815e4c1",
+      "artifact_digest": "sha256:16d2307bd09d6925707238b204dd9d3e76262292750394c197a760eedc9183e1",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:0197337f93f3b9335f192c2a9805cdef846972379c67fb408cfbe3d00ac77278",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 15548
+      },
+      "failure_reason": null,
+      "generation": {
+        "adapter_reason": null,
+        "billable_cost_usd": 0.002229,
+        "cached_input_tokens": 1408,
+        "inference_cost_usd": 0.002229,
+        "input_tokens": 1599,
+        "output_tokens": 440,
+        "tool_calls": 0,
+        "tool_cost_usd": 0.0,
+        "wall_seconds": 4.168
+      },
+      "policy_compliance": true,
+      "prompt_digest": "sha256:85a4c11a6fb0d48d8c3d511c3ce0669f80e864ade781c770da185a0504de21a1",
+      "run_order": 9,
+      "trial": 2
+    }
+  ],
+  "replicates": 3,
+  "run_id": "2026-12-10-pilot",
+  "run_type": "exploratory_pilot",
+  "runner": {
+    "architecture": "aarch64",
+    "backend": "docker-desktop",
+    "engine_version": "27.3.1",
+    "kernel_version": "6.10.14-linuxkit"
+  },
+  "schedule_seed": 641052,
+  "schema_version": 1,
+  "source_submissions_digest": "sha256:d3da8be4cdd4c94ff0699f20c7c3aa0fb6faecdcf7f77b6f17c97d2c18229387",
+  "suite_digests": [
+    "sha256:79c4fc219fa8c77f4f29cf22b161d18d5acb70fdd4a60d8af850703064d80920"
+  ],
+  "tasks": 1
+}

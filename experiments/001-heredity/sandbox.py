@@ -13,11 +13,19 @@ import tempfile
 import time
 import uuid
 
-from watchdog import TIMEOUT, WATCHDOG_ERROR
+from watchdog import EXECUTION_TIMEOUT, READY, STARTUP_TIMEOUT, TIMEOUT, WATCHDOG_ERROR
 
 
 class EngineError(RuntimeError):
     """The runner could not establish or clean up isolation."""
+
+    reason = "runner_interruption"
+
+
+class StartupTimeout(EngineError):
+    """The trusted watchdog did not become ready within the startup budget."""
+
+    reason = "runner_startup_timeout"
 
 
 @dataclass(frozen=True)
@@ -29,11 +37,19 @@ class SandboxLimits:
     scratch_mib: int
     output_bytes: int
     bundle_bytes: int
+    startup_ms: int | None = None
+    execution_ms: int | None = None
 
     def __post_init__(self):
+        if (self.startup_ms is None) != (self.execution_ms is None):
+            raise ValueError("startup_ms and execution_ms must be set together")
         for name, value in vars(self).items():
+            if value is None and name in ("startup_ms", "execution_ms"):
+                continue
             if type(value) is not int or value <= 0:
                 raise ValueError(f"{name} must be a positive integer")
+        if self.startup_ms is not None and self.startup_ms + self.execution_ms > self.wall_ms:
+            raise ValueError("startup_ms and execution_ms must fit within wall_ms")
         if self.memory_mib < 16 or self.pids < 2 or self.cpu_millis < 10:
             raise ValueError("sandbox memory, PID and CPU limits are below Docker minimums")
 
@@ -66,33 +82,52 @@ def validate_files(files, max_bytes):
             raise ValueError("bundle exceeds its byte limit")
 
 
-def capture(process, deadline, output_bytes):
-    """Drain both pipes against one byte cap and one monotonic deadline."""
+def expired(waiting_for_start):
+    if waiting_for_start:
+        raise StartupTimeout("container watchdog missed its startup deadline")
+    return Execution("timeout", reason="evaluation_wall_limit")
+
+
+def capture(process, deadline, output_bytes, *, startup_deadline=None):
+    """Drain both pipes, consuming the watchdog prefix before candidate output."""
     size = 0
     stdout = bytearray()
+    prefix = bytearray() if startup_deadline is not None else None
+    active_deadline = startup_deadline if prefix is not None else deadline
     with selectors.DefaultSelector() as selector:
         selector.register(process.stdout, selectors.EVENT_READ, True)
         selector.register(process.stderr, selectors.EVENT_READ, False)
         while selector.get_map():
-            remaining = deadline - time.monotonic()
+            remaining = active_deadline - time.monotonic()
             if remaining <= 0:
-                return Execution("timeout", reason="evaluation_wall_limit")
+                return expired(prefix is not None)
             ready = selector.select(remaining)
             for key, _ in ready:
-                chunk = os.read(key.fd, min(65536, output_bytes - size + 1))
+                prefix_bytes = len(READY) - len(prefix) if key.data and prefix is not None else 0
+                chunk = os.read(key.fd, min(65536, output_bytes - size + 1 + prefix_bytes))
                 if not chunk:
                     selector.unregister(key.fileobj)
                     continue
+                if prefix_bytes:
+                    prefix.extend(chunk[:prefix_bytes])
+                    if not READY.startswith(prefix):
+                        raise EngineError("invalid container watchdog prefix")
+                    if prefix == READY:
+                        prefix = None
+                        active_deadline = deadline
+                    chunk = chunk[prefix_bytes:]
                 size += len(chunk)
                 if size > output_bytes:
+                    if prefix is not None:
+                        raise EngineError("runner output exceeded the limit before startup")
                     return Execution("fail", reason="evaluation_output_limit")
                 if key.data:
                     stdout.extend(chunk)
     try:
-        process.wait(timeout=max(0, deadline - time.monotonic()))
+        process.wait(timeout=max(0, active_deadline - time.monotonic()))
     except subprocess.TimeoutExpired:
-        return Execution("timeout", reason="evaluation_wall_limit")
-    return Execution("finished", bytes(stdout))
+        return expired(prefix is not None)
+    return Execution("finished" if prefix is None else "unready", bytes(stdout))
 
 
 class DockerSandbox:
@@ -136,11 +171,16 @@ class DockerSandbox:
             raise EngineError(f"Docker {args[0]} failed on the isolated runner")
         return result
 
-    def create_args(self, name, source, deadline):
+    def create_args(self, name, source, deadline, *, startup_deadline=None):
         limits = self.limits
         memory = f"{limits.memory_mib}m"
-        remaining_ms = max(0, int((deadline - time.monotonic()) * 1000))
-        expires_ms = time.time_ns() // 1_000_000 + remaining_ms
+        now = time.monotonic()
+        wall_now_ms = time.time_ns() // 1_000_000
+        remaining_ms = max(0, int((deadline - now) * 1000))
+        timing = [str(wall_now_ms + remaining_ms), str(remaining_ms)]
+        if startup_deadline is not None:
+            starts_by_ms = wall_now_ms + max(0, int((startup_deadline - now) * 1000))
+            timing.extend((str(starts_by_ms), str(limits.execution_ms)))
         return [
             "create", "--name", name, "--label", "org.software-biology.e001=true",
             "--pull=never", "--interactive", "--init=false", "--network=none", "--ipc=none",
@@ -154,10 +194,14 @@ class DockerSandbox:
             f"--tmpfs=/tmp:rw,noexec,nosuid,nodev,size={limits.scratch_mib}m,mode=1777",
             f"--mount=type=bind,source={source},target=/submission,readonly",
             "--entrypoint=/usr/local/bin/python", self.image,
-            "-I", "-S", "-B", "-c", self.watchdog, str(expires_ms), str(remaining_ms),
+            "-I", "-S", "-B", "-c", self.watchdog, *timing,
         ]
 
     def run(self, files, payload, deadline):
+        startup_deadline = None
+        if self.limits.startup_ms is not None:
+            startup_deadline = min(deadline, time.monotonic() + self.limits.startup_ms / 1000)
+        create_deadline = startup_deadline if startup_deadline is not None else deadline
         validate_files(files, self.limits.bundle_bytes)
         name = f"e001-{uuid.uuid4().hex}"
         with tempfile.TemporaryDirectory(prefix="e001-candidate-") as directory:
@@ -171,18 +215,23 @@ class DockerSandbox:
                 path.write_text(contents, encoding="utf-8")
                 path.chmod(0o444)
 
-            if time.monotonic() >= deadline:
-                return Execution("timeout", reason="evaluation_wall_limit")
+            if time.monotonic() >= create_deadline:
+                return expired(startup_deadline is not None)
             try:
-                self.control(*self.create_args(name, root, deadline),
-                             timeout=min(10, max(0.001, deadline - time.monotonic())))
-                return self.attach(name, payload, deadline)
+                try:
+                    self.control(*self.create_args(name, root, deadline, startup_deadline=startup_deadline),
+                                 timeout=min(10, max(0.001, create_deadline - time.monotonic())))
+                except EngineError as exc:
+                    if startup_deadline is not None and time.monotonic() >= startup_deadline:
+                        raise StartupTimeout("container creation missed its startup deadline") from exc
+                    raise
+                return self.attach(name, payload, deadline, startup_deadline=startup_deadline)
             finally:
                 self.control("rm", "--force", name, missing_ok=True)
 
-    def attach(self, name, payload, deadline):
-        if time.monotonic() >= deadline:
-            return Execution("timeout", reason="evaluation_wall_limit")
+    def attach(self, name, payload, deadline, *, startup_deadline=None):
+        if time.monotonic() >= (startup_deadline if startup_deadline is not None else deadline):
+            return expired(startup_deadline is not None)
         with tempfile.TemporaryFile() as input_file:
             input_file.write(payload)
             input_file.seek(0)
@@ -195,29 +244,36 @@ class DockerSandbox:
                 raise EngineError("Docker could not launch its attach process") from exc
             with process:
                 try:
-                    execution = capture(process, deadline, self.limits.output_bytes)
+                    execution = capture(process, deadline, self.limits.output_bytes,
+                                        startup_deadline=startup_deadline)
                 finally:
                     if process.poll() is None:
                         process.kill()
-                if execution.status != "finished":
+                if execution.status not in ("finished", "unready"):
                     return execution
+        unready = execution.status == "unready"
         if time.monotonic() >= deadline:
-            return Execution("timeout", reason="evaluation_wall_limit")
+            return expired(unready)
         state = json.loads(self.control(
             "inspect", "--format", "{{json .State}}", name,
             timeout=min(10, max(0.001, deadline - time.monotonic())),
         ).stdout)
         if time.monotonic() >= deadline:
-            return Execution("timeout", reason="evaluation_wall_limit")
+            return expired(unready)
         if state.get("Error") or state.get("Status") != "exited":
             raise EngineError("Docker did not complete the candidate invocation")
+        exit_code = state.get("ExitCode")
+        if exit_code == STARTUP_TIMEOUT or (unready and exit_code == TIMEOUT):
+            return expired(True)
+        if unready or exit_code == WATCHDOG_ERROR:
+            raise EngineError("container watchdog could not verify isolation or start the candidate")
         if state.get("OOMKilled"):
             return Execution("fail", reason="evaluation_memory_limit")
-        if state.get("ExitCode") == TIMEOUT:
+        if exit_code == TIMEOUT:
             return Execution("timeout", reason="evaluation_wall_limit")
-        if state.get("ExitCode") == WATCHDOG_ERROR:
-            raise EngineError("container watchdog could not verify isolation or start the candidate")
-        if state.get("ExitCode") != 0:
+        if exit_code == EXECUTION_TIMEOUT:
+            return Execution("timeout", reason="candidate_execution_limit")
+        if exit_code != 0:
             return Execution("fail", reason="candidate_exit")
         if process.returncode != 0:
             raise EngineError("Docker failed to attach to the candidate process")

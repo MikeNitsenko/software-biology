@@ -1,6 +1,7 @@
 """Deterministic E001 tests. The Docker cases run only trusted inventory fixtures."""
 
 from copy import deepcopy
+from dataclasses import replace
 import json
 import os
 from pathlib import Path
@@ -18,8 +19,8 @@ sys.path.insert(0, str(EXPERIMENT))
 
 from harness import (BudgetExceeded, TrialMeter, Usage, canonical, digest, evaluate, plan,
                      prepare, read_json)
-from sandbox import DockerSandbox, EngineError, Execution, SandboxLimits
-from watchdog import TIMEOUT
+from sandbox import DockerSandbox, EngineError, Execution, SandboxLimits, StartupTimeout, capture
+from watchdog import EXECUTION_TIMEOUT, READY
 
 IMAGE = os.environ.get("E001_TEST_IMAGE")
 DESKTOP = os.environ.get("E001_TEST_DOCKER_DESKTOP") == "1"
@@ -220,6 +221,35 @@ class MeterTests(unittest.TestCase):
             meter.submit()
 
 
+class TimingTests(unittest.TestCase):
+    def test_split_limits_must_be_paired_and_fit_the_trial_budget(self):
+        limits = SandboxLimits(**fixture()[0]["evaluator_limits"])
+        with self.assertRaisesRegex(ValueError, "must be set together"):
+            replace(limits, startup_ms=1000)
+        with self.assertRaisesRegex(ValueError, "positive integer"):
+            replace(limits, startup_ms=1000, execution_ms=0)
+        with self.assertRaisesRegex(ValueError, "must fit"):
+            replace(limits, startup_ms=limits.wall_ms, execution_ms=1000)
+
+    def test_startup_cutoff_applies_while_watchdog_is_silent(self):
+        with subprocess.Popen([sys.executable, "-c", "import time; time.sleep(10)"],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
+            now = time.monotonic()
+            try:
+                with self.assertRaises(StartupTimeout):
+                    capture(process, now + 5, 1, startup_deadline=now + 0.1)
+            finally:
+                process.kill()
+
+    def test_readiness_prefix_is_excluded_from_output_cap(self):
+        script = f"import sys; sys.stdout.buffer.write({READY!r} + b'x')"
+        with subprocess.Popen([sys.executable, "-c", script],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
+            now = time.monotonic()
+            self.assertEqual(capture(process, now + 10, 1, startup_deadline=now + 5),
+                             Execution("finished", b"x"))
+
+
 class LedgerTests(unittest.TestCase):
     def test_preflight_failure_preserves_metering_and_full_denominator(self):
         manifest, suites = fixture()
@@ -286,6 +316,22 @@ class LedgerTests(unittest.TestCase):
             self.assertEqual(record["critical_invariant_violations"], ["history"])
             self.assertEqual(record["migration_checks"][0]["follow_up"]["reason"], "runner_interruption")
 
+    def test_startup_timeout_stops_batch_and_preserves_the_allocations(self):
+        manifest, suites = fixture()
+        first, second = (row["allocation_id"] for row in plan(manifest)["allocations"][:2])
+        with tempfile.TemporaryDirectory() as tmp, patch("harness.DockerSandbox") as sandbox:
+            sandbox.return_value.run.side_effect = StartupTimeout("startup stalled")
+            out = Path(tmp) / "records"
+            with self.assertRaises(EngineError):
+                evaluate(manifest, suites, {first: submission(), second: submission()},
+                         out, digest(manifest))
+            ledger = records(out)
+            self.assertEqual(len(ledger), 9)
+            self.assertEqual(ledger[first]["disposition"], "unevaluable")
+            self.assertEqual(ledger[first]["new_task_checks"][0]["reason"], "runner_startup_timeout")
+            self.assertEqual(ledger[second]["failure_reason"], "runner_stopped")
+            sandbox.return_value.run.assert_called_once()
+
 
 @unittest.skipUnless(IMAGE, "requires the pinned Docker fixture runtime")
 class ContainerTests(unittest.TestCase):
@@ -315,7 +361,9 @@ class ContainerTests(unittest.TestCase):
 
     def test_candidate_has_read_only_mount_no_external_network_or_host_evidence(self):
         manifest, _ = fixture()
-        sandbox = DockerSandbox(TEST_IMAGE, SandboxLimits(**manifest["evaluator_limits"]), desktop=DESKTOP)
+        startup_ms = 40000 if DESKTOP else 15000
+        limits = SandboxLimits(**manifest["evaluator_limits"], startup_ms=startup_ms, execution_ms=2000)
+        sandbox = DockerSandbox(TEST_IMAGE, limits, desktop=DESKTOP)
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"E001_HOST_CANARY": "fixture-only"}):
             private = Path(tmp) / "oracle-probe.json"
             private.write_text('{"expected": 9}', encoding="utf-8")
@@ -328,6 +376,15 @@ class ContainerTests(unittest.TestCase):
             "no_socket": True, "read_only": True, "no_oracle_mount": True,
             "seccomp": True, "no_capabilities": True, "watchdog_parent": True,
         }})
+
+    def test_watchdog_enforces_execution_limit_after_startup(self):
+        manifest, _ = fixture()
+        startup_ms = 40000 if DESKTOP else 12000
+        limits = SandboxLimits(**manifest["evaluator_limits"], startup_ms=startup_ms, execution_ms=500)
+        sandbox = DockerSandbox(TEST_IMAGE, limits, desktop=DESKTOP)
+        result = sandbox.run({"main.py": "import time\ntime.sleep(10)\n"}, b"{}\n",
+                             time.monotonic() + limits.wall_ms / 1000)
+        self.assertEqual(result, Execution("timeout", reason="candidate_execution_limit"))
 
     def test_wall_and_output_caps_kill_and_remove_fixture_containers(self):
         manifest, _ = fixture()
@@ -346,7 +403,9 @@ class ContainerTests(unittest.TestCase):
 
     def test_watchdog_finishes_running_container_after_docker_client_is_killed(self):
         manifest, _ = fixture()
-        sandbox = DockerSandbox(TEST_IMAGE, SandboxLimits(**manifest["evaluator_limits"]), desktop=DESKTOP)
+        startup_ms = 40000 if DESKTOP else 12000
+        limits = SandboxLimits(**manifest["evaluator_limits"], startup_ms=startup_ms, execution_ms=5000)
+        sandbox = DockerSandbox(TEST_IMAGE, limits, desktop=DESKTOP)
         name = f"e001-watchdog-test-{uuid.uuid4().hex}"
         with tempfile.TemporaryDirectory(prefix="e001-watchdog-test-") as tmp:
             root = Path(tmp).resolve()
@@ -357,16 +416,19 @@ class ContainerTests(unittest.TestCase):
                 "import time\nprint('fixture-ready', flush=True)\nwhile True: time.sleep(1)\n",
                 encoding="utf-8",
             )
-            deadline = time.monotonic() + (40 if DESKTOP else 12)
+            now = time.monotonic()
+            deadline = now + limits.wall_ms / 1000
+            startup_deadline = now + limits.startup_ms / 1000
             try:
-                sandbox.control(*sandbox.create_args(name, source, deadline))
+                sandbox.control(*sandbox.create_args(name, source, deadline, startup_deadline=startup_deadline))
                 with subprocess.Popen([*sandbox.command, "start", "--attach", "--interactive", name],
                                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                       stderr=subprocess.PIPE, env=sandbox.env) as client:
                     try:
-                        ready_timeout = max(0, deadline - time.monotonic() - 3)
+                        ready_timeout = max(0, startup_deadline - time.monotonic())
                         self.assertTrue(select.select([client.stdout], [], [], ready_timeout)[0],
                                         "watchdog fixture did not start")
+                        self.assertEqual(client.stdout.readline(), READY)
                         self.assertEqual(client.stdout.readline(), b"fixture-ready\n")
                         self.assertIsNone(client.poll())
                     finally:
@@ -374,10 +436,11 @@ class ContainerTests(unittest.TestCase):
                             client.kill()
                 self.assertEqual(sandbox.control("inspect", "--format", "{{.State.Status}}",
                                                  name).stdout.strip(), "running")
-                while time.monotonic() < deadline + 5:
+                exit_deadline = time.monotonic() + limits.execution_ms / 1000 + 5
+                while time.monotonic() < exit_deadline:
                     state = json.loads(sandbox.control("inspect", "--format", "{{json .State}}", name).stdout)
                     if state["Status"] == "exited":
-                        self.assertEqual(state["ExitCode"], TIMEOUT)
+                        self.assertEqual(state["ExitCode"], EXECUTION_TIMEOUT)
                         break
                     time.sleep(0.25)
                 else:

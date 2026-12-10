@@ -1,0 +1,448 @@
+{
+  "earlier_hand_written_calibration": {
+    "attach_to_start_ms": {
+      "max": 12828,
+      "median": 4744.5,
+      "min": 252
+    },
+    "containers": 24,
+    "fixture_repetitions": 3,
+    "start_to_exit_ms": {
+      "max": 609,
+      "median": 342.0,
+      "min": 266
+    },
+    "trial_wall_ms": [
+      18218,
+      18871,
+      21070,
+      28787,
+      29332,
+      29853
+    ]
+  },
+  "evaluation_manifest_digest": "sha256:f0d8ba18d75307b9547b94fed343d399f7940f46d04dee39e35f0e17adfe04f3",
+  "evaluator_exit_code": 0,
+  "evaluator_limits": {
+    "bundle_bytes": 65536,
+    "cpu_millis": 500,
+    "execution_ms": 5000,
+    "memory_mib": 96,
+    "output_bytes": 32768,
+    "pids": 32,
+    "scratch_mib": 4,
+    "startup_ms": 35000,
+    "wall_ms": 180000
+  },
+  "evaluator_rate_microusd_per_second": 0,
+  "evaluator_revision": "5dfc1f289b9c78deb3d40e1270b090c291e6e8c1",
+  "finished_utc": "2026-12-10T19:06:54.421099+00:00",
+  "image": "docker.io/library/python:3.12-slim-bookworm@sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
+  "new_generation_requests": 0,
+  "new_inference_cost_microusd": 0,
+  "observed_docker_event_timings": {
+    "attach_to_start_ms": {
+      "max": 27006,
+      "median": 3055.0,
+      "min": 540,
+      "samples": 32
+    },
+    "containers": 32,
+    "start_to_exit_ms": {
+      "max": 489,
+      "median": 336.0,
+      "min": 274,
+      "samples": 32
+    }
+  },
+  "preflight_controls": {
+    "manifest_digest": "sha256:67fa17743b9367b725ae3dd9ee879898f759eb15a5f14ae31cb793e6a554323b",
+    "migration_defect_control": "rejected",
+    "positive_control": "accepted",
+    "wall_ms_by_expected_verdict": {
+      "accepted": 18737,
+      "rejected": 34104
+    }
+  },
+  "protocol_revision": "db029a435765c0e69bef4cd30f8d610567d01894",
+  "records": [
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.1.B",
+      "arm": "B",
+      "arm_material_digest": "sha256:8514e6324372c7f9b32ab3e5f467441a9699a60b92ff843702281434789bb6c1",
+      "artifact_digest": "sha256:810ab0980e9a16b7361369fbeaaf75f53a8106681f4df238a9e3b578568f1355",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:d398913d1f31b290e5d4c5dc7d773417ff4af4b4356529ae56f88227ece47931",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 38672
+      },
+      "failure_reason": null,
+      "policy_compliance": true,
+      "prompt_digest": "sha256:eee14d5b238c49520917d1b55428a9556a0c20a99eb404d017a555c4666bb5cc",
+      "run_order": 1,
+      "trial": 1
+    },
+    {
+      "accepted": false,
+      "allocation_id": "subscription-migration.1.C",
+      "arm": "C",
+      "arm_material_digest": "sha256:b499c41ea30d7734ca2a8a44339020b63745a40074cf633e554290d11815e4c1",
+      "artifact_digest": null,
+      "candidate_submissions": 0,
+      "disposition": "missing_candidate",
+      "evaluation": {
+        "accounted_cost_usd": null,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [],
+        "new_task_checks": [],
+        "receipt_digest": null,
+        "retained_contract_checks": [],
+        "wall_ms": null
+      },
+      "failure_reason": "missing_candidate",
+      "policy_compliance": true,
+      "prompt_digest": "sha256:85a4c11a6fb0d48d8c3d511c3ce0669f80e864ade781c770da185a0504de21a1",
+      "run_order": 2,
+      "trial": 1
+    },
+    {
+      "accepted": false,
+      "allocation_id": "subscription-migration.1.A",
+      "arm": "A",
+      "arm_material_digest": "sha256:a58017fd7361864417c51ad6ec4494fe28fe430d54224ac0e7fa2dea34c59dc3",
+      "artifact_digest": "sha256:fc59a5e3ab4f9414363eea3fe744dfd7d3e9fbd9b5b91e989972f29548c1ade2",
+      "candidate_submissions": 1,
+      "disposition": "rejected",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": "candidate_exit",
+              "status": "fail"
+            },
+            "reason": "candidate_exit",
+            "status": "fail"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": "candidate_exit",
+            "status": "fail"
+          }
+        ],
+        "receipt_digest": "sha256:043ee09499ac856fa3bda1df09fbc05e0da57b4efc5ed48129736821c841cd7d",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 63204
+      },
+      "failure_reason": "rejected",
+      "policy_compliance": true,
+      "prompt_digest": "sha256:626104b450ca6c80a7e24b228022aa8edd05d2ea7a36e1b03920fb2343f1d060",
+      "run_order": 3,
+      "trial": 1
+    },
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.3.C",
+      "arm": "C",
+      "arm_material_digest": "sha256:b499c41ea30d7734ca2a8a44339020b63745a40074cf633e554290d11815e4c1",
+      "artifact_digest": "sha256:71c5ea970c1fa242f7688f7f2140687a9c6bb7725e064124fd283c43cbc5a0b8",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:7ef806cb039d5bdd027a7eb2d29eb628f37ad8db11a11a536a0b8c51fb22fc4a",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 20516
+      },
+      "failure_reason": null,
+      "policy_compliance": true,
+      "prompt_digest": "sha256:85a4c11a6fb0d48d8c3d511c3ce0669f80e864ade781c770da185a0504de21a1",
+      "run_order": 4,
+      "trial": 3
+    },
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.3.B",
+      "arm": "B",
+      "arm_material_digest": "sha256:8514e6324372c7f9b32ab3e5f467441a9699a60b92ff843702281434789bb6c1",
+      "artifact_digest": "sha256:1f79b83c72af36536f1b47edc26e07560073f5c29b6264cddd2e4fb527142dba",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:ed0f5bb9a05c69f8ada9a6c488dfe5aae265e5d5aa4fa1e4845b318b18afc5f0",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 16649
+      },
+      "failure_reason": null,
+      "policy_compliance": true,
+      "prompt_digest": "sha256:eee14d5b238c49520917d1b55428a9556a0c20a99eb404d017a555c4666bb5cc",
+      "run_order": 5,
+      "trial": 3
+    },
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.3.A",
+      "arm": "A",
+      "arm_material_digest": "sha256:a58017fd7361864417c51ad6ec4494fe28fe430d54224ac0e7fa2dea34c59dc3",
+      "artifact_digest": "sha256:8b5ed0c543cbafde37378ae51330a033d73258b7598aaa685e2f4dc5376ce371",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:4a52c8f1a0dd259c5de59887cf052b752b8764c2852dd618ff11eecdca81587b",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 12602
+      },
+      "failure_reason": null,
+      "policy_compliance": true,
+      "prompt_digest": "sha256:626104b450ca6c80a7e24b228022aa8edd05d2ea7a36e1b03920fb2343f1d060",
+      "run_order": 6,
+      "trial": 3
+    },
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.2.A",
+      "arm": "A",
+      "arm_material_digest": "sha256:a58017fd7361864417c51ad6ec4494fe28fe430d54224ac0e7fa2dea34c59dc3",
+      "artifact_digest": "sha256:0950b02df5074a6d92e35a943e888eadc4e011746f83b5d6c57e05321f74895c",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:2f205c5c93347b641968e3fc0f430124fa11b0ba82d01a93125f003f1ee8f5a8",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 10150
+      },
+      "failure_reason": null,
+      "policy_compliance": true,
+      "prompt_digest": "sha256:626104b450ca6c80a7e24b228022aa8edd05d2ea7a36e1b03920fb2343f1d060",
+      "run_order": 7,
+      "trial": 2
+    },
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.2.B",
+      "arm": "B",
+      "arm_material_digest": "sha256:8514e6324372c7f9b32ab3e5f467441a9699a60b92ff843702281434789bb6c1",
+      "artifact_digest": "sha256:087ad48cef62abe792fd69bf7b45001922100f97b7a31f70f2d2b80a12263f59",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:298fdc4a1cda7ae868e21ea239983270a94001fce7fd19ab11f7e4cc999d1a57",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 11764
+      },
+      "failure_reason": null,
+      "policy_compliance": true,
+      "prompt_digest": "sha256:eee14d5b238c49520917d1b55428a9556a0c20a99eb404d017a555c4666bb5cc",
+      "run_order": 8,
+      "trial": 2
+    },
+    {
+      "accepted": true,
+      "allocation_id": "subscription-migration.2.C",
+      "arm": "C",
+      "arm_material_digest": "sha256:b499c41ea30d7734ca2a8a44339020b63745a40074cf633e554290d11815e4c1",
+      "artifact_digest": "sha256:16d2307bd09d6925707238b204dd9d3e76262292750394c197a760eedc9183e1",
+      "candidate_submissions": 1,
+      "disposition": "accepted",
+      "evaluation": {
+        "accounted_cost_usd": 0.0,
+        "critical_invariant_violation_count": 0,
+        "migration_checks": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "receipt_digest": "sha256:0197337f93f3b9335f192c2a9805cdef846972379c67fb408cfbe3d00ac77278",
+        "retained_contract_checks": [
+          {
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "wall_ms": 11919
+      },
+      "failure_reason": null,
+      "policy_compliance": true,
+      "prompt_digest": "sha256:85a4c11a6fb0d48d8c3d511c3ce0669f80e864ade781c770da185a0504de21a1",
+      "run_order": 9,
+      "trial": 2
+    }
+  ],
+  "replicates": 3,
+  "run_id": "2026-12-10-evaluation-replay",
+  "run_type": "evaluation_replay",
+  "runner": {
+    "architecture": "aarch64",
+    "backend": "docker-desktop",
+    "engine_version": "27.3.1",
+    "kernel_version": "6.10.14-linuxkit"
+  },
+  "schedule_seed": 641052,
+  "schema_version": 1,
+  "source_pilot": "2026-12-10-pilot",
+  "source_pilot_manifest_digest": "sha256:daf6178e57193a6537b4473a481d6c1d30dec9d42f8f6d9449afce6f00c62ce4",
+  "source_submissions_digest": "sha256:d3da8be4cdd4c94ff0699f20c7c3aa0fb6faecdcf7f77b6f17c97d2c18229387",
+  "started_utc": "2026-12-10T19:03:48.634127+00:00",
+  "suite_digests": [
+    "sha256:79c4fc219fa8c77f4f29cf22b161d18d5acb70fdd4a60d8af850703064d80920"
+  ],
+  "tasks": 1
+}
