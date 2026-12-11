@@ -1,0 +1,445 @@
+{
+  "agent": "e001-openai-single-turn-v1",
+  "agent_limits": {
+    "cost_microusd": 21504,
+    "tokens": 8192,
+    "tool_calls": 0,
+    "wall_ms": 120000
+  },
+  "allocation_order": "Ascending run_order across the three public ledgers",
+  "allocations": 90,
+  "analysis_document_sha256": "sha256:4f7302a337d01c235a5b678d72d2b4cb798ae40657bb352eda179748966a7537",
+  "approved_generation_cap_microusd": 2000000,
+  "arms": {
+    "A": {
+      "accepted": 20,
+      "allocated": 30,
+      "allocations_with_critical_violations": 10,
+      "cached_input_tokens": 0,
+      "critical_violations": 15,
+      "dispositions": {
+        "accepted": 20,
+        "rejected": 10
+      },
+      "evaluation_wall_ms": 109614,
+      "failed_groups_by_allocation": {
+        "migration": 10,
+        "migration_follow_up": 10,
+        "new_task": 5,
+        "retained": 5
+      },
+      "failure_reasons_by_allocation": {
+        "response_mismatch": 10
+      },
+      "generation_reasons": {},
+      "generation_wall_ms": 134039,
+      "input_tokens": 27117,
+      "metered_generation_cost_microusd": 114790,
+      "observed_preservation": 8,
+      "operating_cost_per_acceptance_usd": 0.0057395,
+      "output_tokens": 20987,
+      "recorded_evaluation_cost_microusd": 0,
+      "rewrite_allocations": 18,
+      "unknown_generation_cost_allocations": 0
+    },
+    "B": {
+      "accepted": 22,
+      "allocated": 30,
+      "allocations_with_critical_violations": 6,
+      "cached_input_tokens": 6144,
+      "critical_violations": 9,
+      "dispositions": {
+        "accepted": 22,
+        "rejected": 8
+      },
+      "evaluation_wall_ms": 109548,
+      "failed_groups_by_allocation": {
+        "migration": 7,
+        "migration_follow_up": 5,
+        "new_task": 3,
+        "retained": 6
+      },
+      "failure_reasons_by_allocation": {
+        "candidate_exit": 2,
+        "response_mismatch": 6
+      },
+      "generation_reasons": {},
+      "generation_wall_ms": 128411,
+      "input_tokens": 32976,
+      "metered_generation_cost_microusd": 96358,
+      "observed_preservation": 11,
+      "operating_cost_per_acceptance_usd": 0.0043799090909090906,
+      "output_tokens": 16836,
+      "recorded_evaluation_cost_microusd": 0,
+      "rewrite_allocations": 18,
+      "unknown_generation_cost_allocations": 0
+    },
+    "C": {
+      "accepted": 22,
+      "allocated": 30,
+      "allocations_with_critical_violations": 4,
+      "cached_input_tokens": 17536,
+      "critical_violations": 8,
+      "dispositions": {
+        "accepted": 22,
+        "missing_candidate": 1,
+        "rejected": 7
+      },
+      "evaluation_wall_ms": 104995,
+      "failed_groups_by_allocation": {
+        "migration": 7,
+        "migration_follow_up": 7,
+        "new_task": 3,
+        "retained": 7
+      },
+      "failure_reasons_by_allocation": {
+        "candidate_exit": 3,
+        "invalid_candidate_bundle": 1,
+        "response_mismatch": 4
+      },
+      "generation_reasons": {
+        "invalid_candidate_bundle": 1
+      },
+      "generation_wall_ms": 125677,
+      "input_tokens": 36804,
+      "metered_generation_cost_microusd": 88592,
+      "observed_preservation": 11,
+      "operating_cost_per_acceptance_usd": 0.004026909090909091,
+      "output_tokens": 16180,
+      "recorded_evaluation_cost_microusd": 0,
+      "rewrite_allocations": 18,
+      "unknown_generation_cost_allocations": 0
+    }
+  },
+  "budget_digest": "sha256:1913cefeadb96fa990cc8551d659bfc3a42f94e34eae4c382dfd201c2044acf6",
+  "cost_ledger": {
+    "currency": "USD",
+    "host_opportunity_cost_usd": null,
+    "labor_and_upkeep": [
+      {
+        "category": "task_and_evaluator_preparation",
+        "hours": null,
+        "scope": "A/B/C equally",
+        "usd_per_hour": null
+      },
+      {
+        "category": "fact_inventory_and_equivalence_review",
+        "hours": null,
+        "scope": "B/C equally",
+        "usd_per_hour": null
+      },
+      {
+        "category": "representation_authoring_and_review",
+        "hours": null,
+        "scope": "B",
+        "usd_per_hour": null
+      },
+      {
+        "category": "representation_authoring_and_review",
+        "hours": null,
+        "scope": "C",
+        "usd_per_hour": null
+      },
+      {
+        "category": "repository_context_upkeep",
+        "hours": null,
+        "scope": "A/B/C equally",
+        "usd_per_hour": null
+      },
+      {
+        "category": "contract_upkeep_over_horizon",
+        "hours": null,
+        "scope": "B",
+        "usd_per_hour": null
+      },
+      {
+        "category": "contract_upkeep_over_horizon",
+        "hours": null,
+        "scope": "C",
+        "usd_per_hour": null
+      }
+    ],
+    "preparation_tool_opportunity_cost_usd": null,
+    "primary_attempts_per_arm": 30,
+    "sensitivity_attempts_per_arm": [
+      90,
+      300
+    ]
+  },
+  "evaluation_and_generation_revision": "ab4a1aa2368c68fa31653a9ac5b07cfb466ba9d9",
+  "evaluator_limits": {
+    "bundle_bytes": 65536,
+    "cpu_millis": 500,
+    "execution_ms": 5000,
+    "memory_mib": 96,
+    "output_bytes": 32768,
+    "pids": 32,
+    "scratch_mib": 4,
+    "startup_ms": 35000,
+    "wall_ms": 180000
+  },
+  "evaluator_rate_microusd_per_second": 0,
+  "finished_utc": "2026-12-11T13:19:36.691526+00:00",
+  "h01": {
+    "a_preserved": 8,
+    "b_minus_a": 0.16666666666666666,
+    "b_preserved": 11,
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 654921,
+    "by_task": [
+      {
+        "application": "pantry-stock",
+        "preservation_counts": {
+          "A": 1,
+          "B": 0,
+          "C": 2
+        },
+        "replicates_per_arm": 3,
+        "task_id": "T01"
+      },
+      {
+        "application": "pantry-stock",
+        "preservation_counts": {
+          "A": 1,
+          "B": 1,
+          "C": 1
+        },
+        "replicates_per_arm": 3,
+        "task_id": "T02"
+      },
+      {
+        "application": "reading-list",
+        "preservation_counts": {
+          "A": 1,
+          "B": 2,
+          "C": 1
+        },
+        "replicates_per_arm": 3,
+        "task_id": "T04"
+      },
+      {
+        "application": "reading-list",
+        "preservation_counts": {
+          "A": 1,
+          "B": 3,
+          "C": 1
+        },
+        "replicates_per_arm": 3,
+        "task_id": "T05"
+      },
+      {
+        "application": "workshop-bookings",
+        "preservation_counts": {
+          "A": 2,
+          "B": 2,
+          "C": 3
+        },
+        "replicates_per_arm": 3,
+        "task_id": "T07"
+      },
+      {
+        "application": "workshop-bookings",
+        "preservation_counts": {
+          "A": 2,
+          "B": 3,
+          "C": 3
+        },
+        "replicates_per_arm": 3,
+        "task_id": "T08"
+      }
+    ],
+    "percentile_95_interval": [
+      0.05555555555555555,
+      0.27777777777777773
+    ],
+    "rewrite_allocations_per_arm": 18,
+    "worthwhile_threshold": 0.1
+  },
+  "h05": {
+    "c_acceptance_at_least_b": true,
+    "c_zero_observed_critical_violations": false,
+    "full_cost_availability": "unavailable",
+    "full_cost_c_over_b": null,
+    "full_cost_per_acceptance": null,
+    "operating_only_c_over_b": 0.9194047198987112,
+    "operating_only_reduction_c_vs_b": 0.0805952801012888,
+    "reason": "seven labor or maintenance entries remain unmeasured",
+    "unmeasured_cost_entries": 7
+  },
+  "initial_proposal_manifest_digest": "sha256:3ab7e9b306f3fe3503d6c3a4a2541d235c8de9530f131c6618cf6cbb5a7c8e01",
+  "metered_generation_cost_microusd": 299740,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "model_configuration_digest": "sha256:4ad46c5a4b765c37a6b91f64aece72e28c627acfb19286ee9e82c5321f7bf3e5",
+  "outcome": "completed",
+  "outcomes": {
+    "accepted": 64,
+    "missing_candidate": 1,
+    "rejected": 25
+  },
+  "phase": "confirmatory",
+  "pricing": "Global",
+  "protocol_revision": "efd346a82dfc850f12400911edf737392dca9b79",
+  "provider_invoice_reconciled": false,
+  "provider_responses": 90,
+  "rate_card_and_token_caps": {
+    "cache_write_surcharge": 0,
+    "cached_input_rate": 75000,
+    "input_rate": 750000,
+    "max_input_tokens": 4096,
+    "max_output_tokens": 4096,
+    "output_rate": 4500000
+  },
+  "raw_private_allocation_records_digest": "sha256:848db3561d1a307c39dc7e722d2ca7c41655b54b29607b4d9760f2619c848d8b",
+  "reserved_generation_microusd": 1935360,
+  "revised_manifest_digest": "sha256:05954b661dda84582e74bc55dcaa97af7b6245642ae29fafb4021d3dfaca8ec5",
+  "run_id": "2026-12-11-confirmatory",
+  "runner": {
+    "architecture": "aarch64",
+    "backend": "docker-desktop",
+    "candidate_staging": "fresh_read_only_docker_volume",
+    "engine_version": "27.3.1",
+    "image": "docker.io/library/python:3.12-slim-bookworm@sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
+    "kernel_version": "6.10.14-linuxkit",
+    "os": "linux"
+  },
+  "schedule_seed": 8415023,
+  "schema_version": 1,
+  "started_utc": "2026-12-11T13:07:42.790299+00:00",
+  "tasks": [
+    {
+      "application": "pantry-stock",
+      "arm_material_digests": {
+        "A": "sha256:2e90910954e06c429a7ff9485facb3d2141011833d1c13b9fa7d03e7a41a3b5d",
+        "B": "sha256:cabdd8589f1963c484fc82f1134e8dbe45ee816cb2de78bc82b395ba450a6c67",
+        "C": "sha256:b7f12fcc2ad1c93de1e41d5a72dcd31766b8fd660a8231eb33a62a5b984f5640"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:ed4d83178f05a5b9859b91bd399d42a58935401bc49455b6362a677fcc6de599",
+      "kind": "rewrite",
+      "starter_revision": "sha256:e65750f9e77fb23d5ec64a972ea5156a2e8e54db2c3d767805d2b91ad80dc018",
+      "task_id": "T01"
+    },
+    {
+      "application": "pantry-stock",
+      "arm_material_digests": {
+        "A": "sha256:9ad78cab56392e654a4a167c2e4ec23e3fad547f893c65f96400b18fbb39820d",
+        "B": "sha256:b65ed395a384219c209e5f8321135b3b85edf7f6ac47d363531d243a8068dc69",
+        "C": "sha256:05965bda864f83d750581acd9c2e88e5290cbc158921d4b277822c7014c4e719"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:66a5b4c5d45b9e7f19c17f1c969c616482718b814da39c2dfe5ac73362e9ca29",
+      "kind": "rewrite",
+      "starter_revision": "sha256:defaa177fd65344b35e406e9f53c932655134c665a9f8f8ec15f42a7383a19a7",
+      "task_id": "T02"
+    },
+    {
+      "application": "pantry-stock",
+      "arm_material_digests": {
+        "A": "sha256:267fd0fa9806ecc1b30dffa747c8e011d87f47cd3b6e26de934232eeb11fea47",
+        "B": "sha256:68ae2b2a0aad9a80d57e939cfb50d9ec333af523f63a62b2baac6d7a1275e0df",
+        "C": "sha256:97d50c7eaceac7776b54ffaa1b37fad1e6a5afcb652256246441dc5b9ce7b5db"
+      },
+      "h01_rewrite": false,
+      "held_out_suite_digest": "sha256:f7e5ff648ce169336af891a0f3a45327a5cc589527cb0fd7e0e734ed63bc9dd9",
+      "kind": "feature",
+      "starter_revision": "sha256:e3ed14c49946ccd37dbdd350052814872ce94f6b0f4b2d6056fc0e23936d8db7",
+      "task_id": "T03"
+    },
+    {
+      "application": "reading-list",
+      "arm_material_digests": {
+        "A": "sha256:b8b997f77ba0788497bf13f5753bee4ad9a11acdcd8658cf2e0100ab3424eaec",
+        "B": "sha256:0baf4bec5d43f23cab766270b5aba17b61e5965b08e2000cf9908a717e16b885",
+        "C": "sha256:6ed8af56aad5081dd9bd1752af084bbcfe3babd655e9c7949600f49140907838"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:e1283952179b92969b0ebe2680ea51f895d5dbd599689ee936f1c364a63d4006",
+      "kind": "rewrite",
+      "starter_revision": "sha256:3d78143d9659102797921a9c299ddaee2ed862751bbf1a2ab4a6065757f203fd",
+      "task_id": "T04"
+    },
+    {
+      "application": "reading-list",
+      "arm_material_digests": {
+        "A": "sha256:2ee01469fdbf6c703e1c84ca3a96c91a058713abb8a24ba21c723c6f3e9d8fa4",
+        "B": "sha256:f9abaa2caecd865704ff666901beefd21d337a1a3e8a224d023255e15879fdc2",
+        "C": "sha256:678b52381e8e7c2321254bab40caaeaa6f7b6ae78ac9ae5821c294a757982068"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:2c74563ff1a2629e9a575f8029f4d3b4e07b5174b1222db8880baf7e9ab32649",
+      "kind": "rewrite",
+      "starter_revision": "sha256:5c516fc140c6134a7e137e40325efda6bf8bfbcbd8a1a88a4dc5133da308f0e0",
+      "task_id": "T05"
+    },
+    {
+      "application": "reading-list",
+      "arm_material_digests": {
+        "A": "sha256:47c825ccb3df53121b2d4d0660fa8248250208e10b1011441273063b65d07b99",
+        "B": "sha256:d1a6208252637d4ffd279ba1d911e9cc5457b7e043a6f830d86b911e15c3eb6a",
+        "C": "sha256:69c71d43e19601c8c3b3221d4569108a756d6bfc15618ee116a699a40843b317"
+      },
+      "h01_rewrite": false,
+      "held_out_suite_digest": "sha256:fa9b0c402f4f90effdb51c1e30b9f3967e9bbeacb5fc681e67b3806f35e089e3",
+      "kind": "state",
+      "starter_revision": "sha256:5dba52045ddbb9fe28628572da5cec92dfd41f876ddf3bf4213f612cf772ea18",
+      "task_id": "T06"
+    },
+    {
+      "application": "workshop-bookings",
+      "arm_material_digests": {
+        "A": "sha256:f278a3d96361b703295892c993a3c48dcc0782f4683015612434a0cabe4be664",
+        "B": "sha256:ba1388c0f783c52f54eed025cdcf447407d5eebe806a779728e14028707d72b1",
+        "C": "sha256:09dfac35d8e3ae259702a7b3e427469056834d53d2035603df808d2a61183ac5"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:2593f1aa8445f2acfe6c0c4a0077bb8d1e8d73356cb7a1024466023eb61836d8",
+      "kind": "rewrite",
+      "starter_revision": "sha256:d0424095662bcb338b1d197fa2d7a8eedd4cf2ed36f5d00a77fbc66fe6f0e039",
+      "task_id": "T07"
+    },
+    {
+      "application": "workshop-bookings",
+      "arm_material_digests": {
+        "A": "sha256:da1a1342f93fc12459d84c9a74505eaeb7abbeff925d7949b1ee5d9ca57e39a3",
+        "B": "sha256:e32cb263e4521a7e1a69c60d448e2bfc0756ad7193eadb47314384316bd4c5d8",
+        "C": "sha256:0e772cb03338be250580cc27c6464accc6ffd9dc1a7b7999b9835f39140ee8a8"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:0dfe19ea2cef517d1c05c89254f7d2d5d10955e64638758cbf8f81d3e0e24e50",
+      "kind": "rewrite",
+      "starter_revision": "sha256:9a118fb0ac5389928c9011703ba602dbc6d38e81d17d4e0decad98e7af5032dc",
+      "task_id": "T08"
+    },
+    {
+      "application": "workshop-bookings",
+      "arm_material_digests": {
+        "A": "sha256:9c96bef1404308f12ecb9c6150c698ef6b8ac27a372841ba6f0f012bddfabad8",
+        "B": "sha256:a706d8375e20ecb6a3e37e3c2be7eca46b3e2de3f89bfbccc2e3a7b1df4cca24",
+        "C": "sha256:4db74be3ab8843d48e78d3509f4d0c9f1078c9a19a96e9890b6cf1f2468f8d96"
+      },
+      "h01_rewrite": false,
+      "held_out_suite_digest": "sha256:95f0933fedbdb7ddfc60f1c609e259d329191bc66b31e42574b9b784180eaecd",
+      "kind": "feature",
+      "starter_revision": "sha256:47ab01d387de83b15850bda5c8df1bf3e823b3077f3c4a95b3dfbf0735db37b6",
+      "task_id": "T09"
+    },
+    {
+      "application": "workshop-bookings",
+      "arm_material_digests": {
+        "A": "sha256:8a776202f6025db608076fb2b51d0b78546d33554189f3a5decc3ad03dc1f4b7",
+        "B": "sha256:d5fdea831db67bac1af2c6f8d2312d6eacac3840a040e22fda8be8b8b66286a2",
+        "C": "sha256:76b1a44bf013a89f340054d95c72b03f66aeb094bca26682ee2a4993a985825b"
+      },
+      "h01_rewrite": false,
+      "held_out_suite_digest": "sha256:92e554dfa6239fc85a7e40c60ec86d792a8322b306edfd2752a120c865132255",
+      "kind": "state",
+      "starter_revision": "sha256:2296582da9b6c4d2591c86c9511761592b1dec03433fa1401e01334ec77a8144",
+      "task_id": "T10"
+    }
+  ],
+  "trusted_controls": {
+    "expected_outcomes": 20,
+    "targeted_defects_detected": 10
+  },
+  "unknown_generation_cost_allocations": 0
+}

@@ -1,0 +1,1758 @@
+[
+  {
+    "accepted": false,
+    "allocation_id": "T01.1.B",
+    "arm": "B",
+    "artifact_digest": "sha256:1d4ca39e62f6f72f9eb005471af559c31ad198e636c2a9b1b275f9c772fd1de1",
+    "candidate_submissions": 1,
+    "disposition": "rejected",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": "response_mismatch",
+              "status": "fail"
+            },
+            "observed_critical_violation": true,
+            "ordinal": 1,
+            "reason": "response_mismatch",
+            "status": "fail"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": true,
+            "ordinal": 1,
+            "reason": "response_mismatch",
+            "status": "fail"
+          }
+        ]
+      },
+      "observed_critical_violations": 2,
+      "receipt_digest": "sha256:654e1218638ef9445d9fb6a1664053b1a2babfd759fb9ccf58e39534a5457c34",
+      "wall_ms": 9788
+    },
+    "failure_reason": "rejected",
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3429,
+      "input_tokens": 1116,
+      "output_tokens": 576,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 9667
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:26a66c541802ab8d72047a36daaa48e2fc37056ea03f44a797b84d4a985df109",
+    "replicate": 1,
+    "run_order": 1,
+    "task_id": "T01"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T09.3.B",
+    "arm": "B",
+    "artifact_digest": "sha256:7f9adf28db3cfe21f8cc5afdbbe54db1e38b4479921504b0bf23d434c60f3bef",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:57c5fcfaad0ddf138e6519914f6ff988f22f558cafc33c0b7276e714ae10c55f",
+      "wall_ms": 1685
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 2507,
+      "input_tokens": 1008,
+      "output_tokens": 389,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3120
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:216113130f952ff682fa3615b04ee03b6c8ed1d149b5bb61a2f9ca751bd95f61",
+    "replicate": 3,
+    "run_order": 6,
+    "task_id": "T09"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T08.1.B",
+    "arm": "B",
+    "artifact_digest": "sha256:7b43a38dea04bb6ea0286ab091b575472e6ca3763889e848a2f8083fb7bfdb35",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:40673aef98802f190eb3ccc4940d3abe7736e24472a865c324268c66df67ca14",
+      "wall_ms": 4907
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 2843,
+      "input_tokens": 1096,
+      "output_tokens": 449,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3996
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:4f7a3bd50b9b46bed1309034dc2e888aa3b53368d5795b13c5c6f5b8021031fa",
+    "replicate": 1,
+    "run_order": 7,
+    "task_id": "T08"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T05.2.B",
+    "arm": "B",
+    "artifact_digest": "sha256:c35cbf01da06577da41e9e1cde138c0d863d1bf84ba084595e8be50cbb303bb6",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:dbfec50d294f52275e2bce807f067123686b7a503884f9e6dd2b7461bab2f259",
+      "wall_ms": 3588
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3111,
+      "input_tokens": 1118,
+      "output_tokens": 505,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3422
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:4cde48cc9841c854968ef3552e4982ca8f53676c711e2c860d75b4f6c91faaa4",
+    "replicate": 2,
+    "run_order": 11,
+    "task_id": "T05"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T06.1.B",
+    "arm": "B",
+    "artifact_digest": "sha256:8502e7fb337406898258d7687936ee6ded434185114dc29514e95c83c70d105b",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:a052475408b5e42bfd720b0983a5f132261c8a1c73f76e5578cea8f2f1b04727",
+      "wall_ms": 3879
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 2991,
+      "input_tokens": 1149,
+      "output_tokens": 473,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3097
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:34327c990452e1f401f6c209bf3d923b5b27482aa58eb2a72a91a290b55d9e38",
+    "replicate": 1,
+    "run_order": 14,
+    "task_id": "T06"
+  },
+  {
+    "accepted": false,
+    "allocation_id": "T01.3.B",
+    "arm": "B",
+    "artifact_digest": "sha256:a15cbe3d298144215b8db3b4ff3e554a49011d752ead0220e3f3212318515f6a",
+    "candidate_submissions": 1,
+    "disposition": "rejected",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": "response_mismatch",
+              "status": "fail"
+            },
+            "observed_critical_violation": true,
+            "ordinal": 1,
+            "reason": "response_mismatch",
+            "status": "fail"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": "response_mismatch",
+            "status": "fail"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 1,
+      "receipt_digest": "sha256:d121d6b8c4c3133774e2064d96279616166e63ca854c41cd006af053256dd0c4",
+      "wall_ms": 3432
+    },
+    "failure_reason": "rejected",
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3870,
+      "input_tokens": 1116,
+      "output_tokens": 674,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3925
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:26a66c541802ab8d72047a36daaa48e2fc37056ea03f44a797b84d4a985df109",
+    "replicate": 3,
+    "run_order": 17,
+    "task_id": "T01"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T04.2.B",
+    "arm": "B",
+    "artifact_digest": "sha256:0455a5084d417e37ce75cd52336491b33b777d3dfb466b751fce309c2004aa88",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:e5fb2ba08a9a63cc348200c6a202ef5ed70d7121032e94be89370de81d1c1788",
+      "wall_ms": 3756
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3696,
+      "input_tokens": 1124,
+      "output_tokens": 634,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 4131
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:57d8d11c37b5cfec2a79e5157ad5a5ceea4fd85d3fbc3c050513e7a4127b1e03",
+    "replicate": 2,
+    "run_order": 20,
+    "task_id": "T04"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T02.1.B",
+    "arm": "B",
+    "artifact_digest": "sha256:d72c9caf9608359cc98c46ffac0f08f9cb0f2510e0b851b125479fab196927de",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:b72802374e55a9290847b331e5bdc3f6b7bf277f03ad93e9ed948f80308c8c72",
+      "wall_ms": 4055
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3096,
+      "input_tokens": 1110,
+      "output_tokens": 503,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3174
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:10296f378a87b9fb5200eaa302509f979c31bf78d3ebcdae2833a8c2dfcd70c5",
+    "replicate": 1,
+    "run_order": 23,
+    "task_id": "T02"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T09.1.B",
+    "arm": "B",
+    "artifact_digest": "sha256:b6f6ba673a853ab7cce596367b542f701974f06967d7303cdc713fe12f0aa14a",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:2b94943c8f01fb623722046bf6c8876963a6216860d7c55faeb6533d5dbebc9d",
+      "wall_ms": 2041
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 5022,
+      "input_tokens": 1008,
+      "output_tokens": 948,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 4563
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:216113130f952ff682fa3615b04ee03b6c8ed1d149b5bb61a2f9ca751bd95f61",
+    "replicate": 1,
+    "run_order": 25,
+    "task_id": "T09"
+  },
+  {
+    "accepted": false,
+    "allocation_id": "T02.2.B",
+    "arm": "B",
+    "artifact_digest": "sha256:1b0071dce23be7a500a7459755270c134b5454bbe0540c044d36f8a9a3a5cc64",
+    "candidate_submissions": 1,
+    "disposition": "rejected",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": "response_mismatch",
+              "status": "fail"
+            },
+            "observed_critical_violation": true,
+            "ordinal": 1,
+            "reason": "response_mismatch",
+            "status": "fail"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": true,
+            "ordinal": 1,
+            "reason": "response_mismatch",
+            "status": "fail"
+          }
+        ]
+      },
+      "observed_critical_violations": 2,
+      "receipt_digest": "sha256:0ee1fa75e2e2091998b4776e0cb176f65a5128f3bdac89f1fe618e85a0c76f54",
+      "wall_ms": 3431
+    },
+    "failure_reason": "rejected",
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 5940,
+      "input_tokens": 1110,
+      "output_tokens": 1135,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 5292
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:10296f378a87b9fb5200eaa302509f979c31bf78d3ebcdae2833a8c2dfcd70c5",
+    "replicate": 2,
+    "run_order": 28,
+    "task_id": "T02"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T10.1.B",
+    "arm": "B",
+    "artifact_digest": "sha256:e7eb5e6184ac7966e7c0abaec93bd5914ebf2645e4a1c3acea4636b9afa93815",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:0909efc4a0f695407fe2c1d835fc4abb726ac5067a415ce783ab8575008aa1c6",
+      "wall_ms": 4500
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3037,
+      "input_tokens": 1127,
+      "output_tokens": 487,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3615
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:4b18322450d6c20f2bcbefa9691718307a8bdfa3adffc8a0adc677d0d6f9f1ce",
+    "replicate": 1,
+    "run_order": 31,
+    "task_id": "T10"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T05.3.B",
+    "arm": "B",
+    "artifact_digest": "sha256:a17075decedc81fd9af5dd9b6299863c1310efc7c3ce7986b6e8a27b2f1e6462",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:244f4f290a51043f380bb52a239fdf214ba5fbadd869af958c4b3044d04f9466",
+      "wall_ms": 3674
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 2954,
+      "input_tokens": 1118,
+      "output_tokens": 470,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3418
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:4cde48cc9841c854968ef3552e4982ca8f53676c711e2c860d75b4f6c91faaa4",
+    "replicate": 3,
+    "run_order": 35,
+    "task_id": "T05"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T08.3.B",
+    "arm": "B",
+    "artifact_digest": "sha256:3efc24516858f5e8e0ad8e1d00852f833a8ca7b049335a46136eb133bece3feb",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:8a205e9a84e373bac94ef70f996e871d654925a9e868a1045352e7e4d1a44c7a",
+      "wall_ms": 3998
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 5741,
+      "input_tokens": 1096,
+      "output_tokens": 1093,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 5706
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:4f7a3bd50b9b46bed1309034dc2e888aa3b53368d5795b13c5c6f5b8021031fa",
+    "replicate": 3,
+    "run_order": 39,
+    "task_id": "T08"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T03.1.B",
+    "arm": "B",
+    "artifact_digest": "sha256:b11b87f7889e91eb1adea635059f20b5dc237069cda7a1ae825a5099f0bb3cbd",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:955b30e23e69fd5c6a9df6fca75227554afcdecc093ce9f7651699a015c3244a",
+      "wall_ms": 2225
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 2789,
+      "input_tokens": 1042,
+      "output_tokens": 446,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 5271
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:81704d666b18378bdb3b1ca8f4f8e94e6510517848ae66441b7d0bab75bc22d6",
+    "replicate": 1,
+    "run_order": 42,
+    "task_id": "T03"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T03.3.B",
+    "arm": "B",
+    "artifact_digest": "sha256:6c78856f31241b6a62357a6c6b745c36a76a75bc455a61ab66bf0020e631c9fb",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:4866fdbde496ad24d8f848191d112fe150a3f3c5f0c28896ba07d41d6737916a",
+      "wall_ms": 2178
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 2721,
+      "input_tokens": 1042,
+      "output_tokens": 431,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 4010
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:81704d666b18378bdb3b1ca8f4f8e94e6510517848ae66441b7d0bab75bc22d6",
+    "replicate": 3,
+    "run_order": 45,
+    "task_id": "T03"
+  },
+  {
+    "accepted": false,
+    "allocation_id": "T01.2.B",
+    "arm": "B",
+    "artifact_digest": "sha256:c540efafc595ad289aaa2d83cf2be5c00e384839e77401c1b248dd9cd052d3e4",
+    "candidate_submissions": 1,
+    "disposition": "rejected",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": "candidate_exit",
+            "status": "fail"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": "candidate_exit",
+            "status": "fail"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": "candidate_exit",
+            "status": "fail"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:3a5dd517b963ded478e2a6b0ee861a748de22844bc886a77dfcfee3a95b81a6c",
+      "wall_ms": 2647
+    },
+    "failure_reason": "rejected",
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3722,
+      "input_tokens": 1116,
+      "output_tokens": 641,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3742
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:26a66c541802ab8d72047a36daaa48e2fc37056ea03f44a797b84d4a985df109",
+    "replicate": 2,
+    "run_order": 48,
+    "task_id": "T01"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T06.2.B",
+    "arm": "B",
+    "artifact_digest": "sha256:aaf3cf0367cac6d6c79522ade5eb50f1382d4f8e4b553988ee6a2f6ddaf04f3c",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:60be2c5e9cd9852830659bd7c1176805338a96d00dd86905b31e10d630209cf4",
+      "wall_ms": 4297
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 1024,
+      "inference_microusd": 2165,
+      "input_tokens": 1149,
+      "output_tokens": 443,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3731
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:34327c990452e1f401f6c209bf3d923b5b27482aa58eb2a72a91a290b55d9e38",
+    "replicate": 2,
+    "run_order": 50,
+    "task_id": "T06"
+  },
+  {
+    "accepted": false,
+    "allocation_id": "T04.1.B",
+    "arm": "B",
+    "artifact_digest": "sha256:9e79f7571a48f83d2d50684e54cab3dff47be1017f7fa5ce69d997cc0fe63c1d",
+    "candidate_submissions": 1,
+    "disposition": "rejected",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": "candidate_exit",
+            "status": "fail"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": "candidate_exit",
+            "status": "fail"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": "candidate_exit",
+            "status": "fail"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:5f6927686a5cd2baff26678b37dcc48a6b66207664863547bfab0c788dabed8a",
+      "wall_ms": 2856
+    },
+    "failure_reason": "rejected",
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 1024,
+      "inference_microusd": 2920,
+      "input_tokens": 1124,
+      "output_tokens": 615,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 4271
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:57d8d11c37b5cfec2a79e5157ad5a5ceea4fd85d3fbc3c050513e7a4127b1e03",
+    "replicate": 1,
+    "run_order": 54,
+    "task_id": "T04"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T07.3.B",
+    "arm": "B",
+    "artifact_digest": "sha256:62ac279289a2887455b8eb8abfac2343b41e55b92fea005ff72783d79a236d9d",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:22095fb2df30b3b84ad345489acc16fb567c95595b27530d9e6268cd29cf01f3",
+      "wall_ms": 3895
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3491,
+      "input_tokens": 1102,
+      "output_tokens": 592,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 4076
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:a663d0142dab72db813268e29f163650479879639d1fae6de0220f30fea883c1",
+    "replicate": 3,
+    "run_order": 56,
+    "task_id": "T07"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T08.2.B",
+    "arm": "B",
+    "artifact_digest": "sha256:70cacd03e4eecdfd6f8d6f549d6048e33dab9c838e5c707692f14fe4a4ea3463",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:2cff8e12e8e2b924d5252c0b04649185b8fb3caa0d9e787286d90d8d07688c17",
+      "wall_ms": 3442
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 2766,
+      "input_tokens": 1096,
+      "output_tokens": 432,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3810
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:4f7a3bd50b9b46bed1309034dc2e888aa3b53368d5795b13c5c6f5b8021031fa",
+    "replicate": 2,
+    "run_order": 60,
+    "task_id": "T08"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T06.3.B",
+    "arm": "B",
+    "artifact_digest": "sha256:8ccc1931d7bd342d8ecac962745a78c6b236cdfa5c7736282615f8cb3e8e49d7",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:c6f77617053c3c422578b971776f307c76d76b3674f189a5bb68f8e26c067894",
+      "wall_ms": 4054
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 1024,
+      "inference_microusd": 2174,
+      "input_tokens": 1149,
+      "output_tokens": 445,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3178
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:34327c990452e1f401f6c209bf3d923b5b27482aa58eb2a72a91a290b55d9e38",
+    "replicate": 3,
+    "run_order": 63,
+    "task_id": "T06"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T09.2.B",
+    "arm": "B",
+    "artifact_digest": "sha256:f3684e9fe37def733ea0471f85c74b749a6455c01ca69e8159c494571b1f9671",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:f1355a84eda3393df6b5966d094435948f40e4803b4b101b360f960353ff33c4",
+      "wall_ms": 1992
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 2498,
+      "input_tokens": 1008,
+      "output_tokens": 387,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 2926
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:216113130f952ff682fa3615b04ee03b6c8ed1d149b5bb61a2f9ca751bd95f61",
+    "replicate": 2,
+    "run_order": 65,
+    "task_id": "T09"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T04.3.B",
+    "arm": "B",
+    "artifact_digest": "sha256:d802234583ff007d56e914f49bcab1569c55e0592a2a75249f93ce5f3db5a3b1",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:599d88797a0703fd555427a88c57dd74dd3232b86440a4f206938c39989b2297",
+      "wall_ms": 4187
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 1024,
+      "inference_microusd": 2816,
+      "input_tokens": 1124,
+      "output_tokens": 592,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 5129
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:57d8d11c37b5cfec2a79e5157ad5a5ceea4fd85d3fbc3c050513e7a4127b1e03",
+    "replicate": 3,
+    "run_order": 67,
+    "task_id": "T04"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T07.1.B",
+    "arm": "B",
+    "artifact_digest": "sha256:bbed276019a02df1bbf4ac0d8056b6259c8604d49893c6dd30ca5568c027cf74",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:8d0d79bc749692e00c6dd482a4f08d2a9bc9f6ecaaf6be4c982929ecf2ad3a36",
+      "wall_ms": 3732
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3473,
+      "input_tokens": 1102,
+      "output_tokens": 588,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3561
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:a663d0142dab72db813268e29f163650479879639d1fae6de0220f30fea883c1",
+    "replicate": 1,
+    "run_order": 72,
+    "task_id": "T07"
+  },
+  {
+    "accepted": false,
+    "allocation_id": "T02.3.B",
+    "arm": "B",
+    "artifact_digest": "sha256:bbaf7bdd56001f8ac8534cd5fcf98684d0d96903e5604538fbe9831728e0c7bf",
+    "candidate_submissions": 1,
+    "disposition": "rejected",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": "response_mismatch",
+              "status": "fail"
+            },
+            "observed_critical_violation": true,
+            "ordinal": 1,
+            "reason": "response_mismatch",
+            "status": "fail"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": true,
+            "ordinal": 1,
+            "reason": "response_mismatch",
+            "status": "fail"
+          }
+        ]
+      },
+      "observed_critical_violations": 2,
+      "receipt_digest": "sha256:0e47128b889bfcb79613ae324346c301725860ab3a8e16c2334b5f69948e5de0",
+      "wall_ms": 3799
+    },
+    "failure_reason": "rejected",
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3101,
+      "input_tokens": 1110,
+      "output_tokens": 504,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 4598
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:10296f378a87b9fb5200eaa302509f979c31bf78d3ebcdae2833a8c2dfcd70c5",
+    "replicate": 3,
+    "run_order": 73,
+    "task_id": "T02"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T03.2.B",
+    "arm": "B",
+    "artifact_digest": "sha256:3854030de835d476517aa4799a36cc597fc6ece139b5729c3a64be4f1c123b15",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:1bc85ec475ed08d5d127d7479c4a88eee815777c29fcbd9b829d07fef75871a0",
+      "wall_ms": 1828
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 2775,
+      "input_tokens": 1042,
+      "output_tokens": 443,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 4504
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:81704d666b18378bdb3b1ca8f4f8e94e6510517848ae66441b7d0bab75bc22d6",
+    "replicate": 2,
+    "run_order": 76,
+    "task_id": "T03"
+  },
+  {
+    "accepted": false,
+    "allocation_id": "T07.2.B",
+    "arm": "B",
+    "artifact_digest": "sha256:3c16a7b3eb7e80df7528bab4b7829192de55a1dbfd2e3097de5c0818caa1fbe1",
+    "candidate_submissions": 1,
+    "disposition": "rejected",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": "response_mismatch",
+              "status": "fail"
+            },
+            "observed_critical_violation": true,
+            "ordinal": 1,
+            "reason": "response_mismatch",
+            "status": "fail"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 1,
+      "receipt_digest": "sha256:7300dca2db3261455bbfbc11bce630dc3921ee5bfc9ec027f223b07ebc0320e1",
+      "wall_ms": 4018
+    },
+    "failure_reason": "rejected",
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 3495,
+      "input_tokens": 1102,
+      "output_tokens": 593,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3343
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:a663d0142dab72db813268e29f163650479879639d1fae6de0220f30fea883c1",
+    "replicate": 2,
+    "run_order": 79,
+    "task_id": "T07"
+  },
+  {
+    "accepted": false,
+    "allocation_id": "T10.2.B",
+    "arm": "B",
+    "artifact_digest": "sha256:c8955028c1a24beb64e32d43f6a44c46fa19a731e35f4d278af9800b75bb098c",
+    "candidate_submissions": 1,
+    "disposition": "rejected",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": true,
+            "ordinal": 1,
+            "reason": "response_mismatch",
+            "status": "fail"
+          }
+        ]
+      },
+      "observed_critical_violations": 1,
+      "receipt_digest": "sha256:7dd6ff0e27001c4846db521c2b9956e230a39ba30cc9fd3b848bb45e8dc5d27c",
+      "wall_ms": 3975
+    },
+    "failure_reason": "rejected",
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 1024,
+      "inference_microusd": 2162,
+      "input_tokens": 1127,
+      "output_tokens": 446,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 3817
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:4b18322450d6c20f2bcbefa9691718307a8bdfa3adffc8a0adc677d0d6f9f1ce",
+    "replicate": 2,
+    "run_order": 83,
+    "task_id": "T10"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T05.1.B",
+    "arm": "B",
+    "artifact_digest": "sha256:37a492af705f0c3aee2cebf53c9e720da7fbcfe62974e25d66433529ec319fb4",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:dda1e83834b358ce3945a9a345209c736414ff3855851a7f59bbb6d973422da8",
+      "wall_ms": 3872
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 0,
+      "inference_microusd": 2945,
+      "input_tokens": 1118,
+      "output_tokens": 468,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 6046
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:4cde48cc9841c854968ef3552e4982ca8f53676c711e2c860d75b4f6c91faaa4",
+    "replicate": 1,
+    "run_order": 85,
+    "task_id": "T05"
+  },
+  {
+    "accepted": true,
+    "allocation_id": "T10.3.B",
+    "arm": "B",
+    "artifact_digest": "sha256:f5632fe1b54ab484652fe69430e78611cbf613f1e9b3f36bb8cfd98eed13cf14",
+    "candidate_submissions": 1,
+    "disposition": "accepted",
+    "evaluation": {
+      "accounted_microusd": 0,
+      "checks": {
+        "migration": [
+          {
+            "follow_up": {
+              "reason": null,
+              "status": "pass"
+            },
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "new_task": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ],
+        "retained": [
+          {
+            "observed_critical_violation": false,
+            "ordinal": 1,
+            "reason": null,
+            "status": "pass"
+          }
+        ]
+      },
+      "observed_critical_violations": 0,
+      "receipt_digest": "sha256:beff358536c445db966efacf60a32b825abd367ea4c260bc3bb53d406a742b8e",
+      "wall_ms": 3817
+    },
+    "failure_reason": null,
+    "generation": {
+      "adapter_reason": null,
+      "cache_write_tokens": 0,
+      "cached_input_tokens": 1024,
+      "inference_microusd": 2108,
+      "input_tokens": 1127,
+      "output_tokens": 434,
+      "tool_calls": 0,
+      "tool_microusd": 0,
+      "wall_ms": 5272
+    },
+    "policy_compliance": true,
+    "prompt_digest": "sha256:4b18322450d6c20f2bcbefa9691718307a8bdfa3adffc8a0adc677d0d6f9f1ce",
+    "replicate": 3,
+    "run_order": 89,
+    "task_id": "T10"
+  }
+]
