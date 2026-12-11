@@ -58,6 +58,7 @@ if isinstance(action, dict) and "private_path" in action:
         "no_socket": not Path("/var/run/docker.sock").exists(),
         "no_oracle_mount": not Path(action["private_path"]).exists(),
         "read_only": read_only,
+        "nested_file_readable": Path("/submission/nested/probe.txt").read_text() == "fixture",
     }
     print(json.dumps({"observations": result}))
 else:
@@ -249,6 +250,30 @@ class TimingTests(unittest.TestCase):
             self.assertEqual(capture(process, now + 10, 1, startup_deadline=now + 5),
                              Execution("finished", b"x"))
 
+    def test_desktop_copy_failure_cleans_up_without_launching_a_candidate(self):
+        manifest, _ = fixture()
+        sandbox = DockerSandbox.__new__(DockerSandbox)
+        sandbox.desktop = True
+        sandbox.image = TEST_IMAGE
+        sandbox.limits = SandboxLimits(**manifest["evaluator_limits"])
+
+        commands = []
+
+        def control(*args, **_kwargs):
+            commands.append(args)
+            if args[0] == "cp":
+                raise EngineError("fixture copy failed")
+
+        with patch.object(sandbox, "control", side_effect=control), patch.object(sandbox, "attach") as attach:
+            with self.assertRaisesRegex(EngineError, "fixture copy failed"):
+                sandbox.run({"main.py": "print('ok')"}, b"{}", time.monotonic() + 30)
+        attach.assert_not_called()
+        volume = commands[0][-1]
+        self.assertEqual(commands[0][:2], ("volume", "create"))
+        self.assertEqual(commands[1][:3], ("create", "--name", f"{volume}-loader"))
+        self.assertEqual(commands[3], ("rm", "--force", f"{volume}-loader"))
+        self.assertEqual(commands[-1], ("volume", "rm", volume))
+
 
 class LedgerTests(unittest.TestCase):
     def test_preflight_failure_preserves_metering_and_full_denominator(self):
@@ -368,13 +393,18 @@ class ContainerTests(unittest.TestCase):
             private = Path(tmp) / "oracle-probe.json"
             private.write_text('{"expected": 9}', encoding="utf-8")
             request = {"initial_state": {}, "input": {"private_path": str(private)}}
-            result = sandbox.run({"main.py": INVENTORY},
-                                 canonical(request), time.monotonic() + (40 if DESKTOP else 15))
+            old_umask = os.umask(0o077)
+            try:
+                result = sandbox.run({"main.py": INVENTORY, "nested/probe.txt": "fixture"},
+                                     canonical(request), time.monotonic() + (40 if DESKTOP else 15))
+            finally:
+                os.umask(old_umask)
         self.assertEqual(result.status, "output", result)
         self.assertEqual(json.loads(result.stdout), {"observations": {
             "non_root": True, "loopback_only": True, "no_host_env": True,
             "no_socket": True, "read_only": True, "no_oracle_mount": True,
             "seccomp": True, "no_capabilities": True, "watchdog_parent": True,
+            "nested_file_readable": True,
         }})
 
     def test_watchdog_enforces_execution_limit_after_startup(self):
@@ -391,6 +421,9 @@ class ContainerTests(unittest.TestCase):
         sandbox = DockerSandbox(TEST_IMAGE, SandboxLimits(**manifest["evaluator_limits"]), desktop=DESKTOP)
         list_command = [*sandbox.command, "ps", "-aq", "--filter", "label=org.software-biology.e001=true"]
         before = subprocess.check_output(list_command)
+        volumes = [*sandbox.command, "volume", "ls", "-q", "--filter",
+                   f"label={sandbox.SOURCE_VOLUME_LABEL}"]
+        volumes_before = subprocess.check_output(volumes)
         try:
             result = sandbox.run({"main.py": "import time\nwhile True: time.sleep(1)\n"}, b"{}\n",
                                  time.monotonic() + 3)
@@ -400,6 +433,7 @@ class ContainerTests(unittest.TestCase):
             self.assertEqual(result.reason, "evaluation_output_limit", result)
         finally:
             self.assertEqual(subprocess.check_output(list_command), before)
+            self.assertEqual(subprocess.check_output(volumes), volumes_before)
 
     def test_watchdog_finishes_running_container_after_docker_client_is_killed(self):
         manifest, _ = fixture()
@@ -419,8 +453,13 @@ class ContainerTests(unittest.TestCase):
             now = time.monotonic()
             deadline = now + limits.wall_ms / 1000
             startup_deadline = now + limits.startup_ms / 1000
+            mounted = f"{name}-source" if DESKTOP else source
             try:
-                sandbox.control(*sandbox.create_args(name, source, deadline, startup_deadline=startup_deadline))
+                if DESKTOP:
+                    sandbox.stage_volume(mounted, source, startup_deadline)
+                sandbox.control(*sandbox.create_args(
+                    name, mounted, deadline, startup_deadline=startup_deadline, source_is_volume=DESKTOP,
+                ))
                 with subprocess.Popen([*sandbox.command, "start", "--attach", "--interactive", name],
                                       stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                       stderr=subprocess.PIPE, env=sandbox.env) as client:
@@ -446,4 +485,8 @@ class ContainerTests(unittest.TestCase):
                 else:
                     self.fail("container survived its independent deadline")
             finally:
-                sandbox.control("rm", "--force", name, missing_ok=True)
+                try:
+                    sandbox.control("rm", "--force", name, missing_ok=True)
+                finally:
+                    if DESKTOP:
+                        sandbox.control("volume", "rm", mounted, missing_ok=True)

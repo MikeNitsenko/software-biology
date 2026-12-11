@@ -131,6 +131,8 @@ def capture(process, deadline, output_bytes, *, startup_deadline=None):
 
 
 class DockerSandbox:
+    SOURCE_VOLUME_LABEL = "org.software-biology.e001-source=true"
+
     def __init__(self, image, limits, *, desktop=False):
         docker = shutil.which("docker")
         if not docker:
@@ -147,6 +149,7 @@ class DockerSandbox:
         self.env = {"PATH": os.defpath, "HOME": "/nonexistent", "LANG": "C.UTF-8"}
         self.image = image
         self.limits = limits
+        self.desktop = desktop
         self.watchdog = Path(__file__).with_name("watchdog.py").read_text(encoding="utf-8")
         info = json.loads(self.control("info", "--format", "{{json .}}").stdout)
         flags = ("MemoryLimit", "SwapLimit", "CpuCfsQuota", "PidsLimit")
@@ -167,11 +170,34 @@ class DockerSandbox:
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
             raise EngineError(f"Docker {args[0]} unavailable or timed out") from exc
-        if result.returncode and not (missing_ok and "No such container" in result.stderr):
+        missing = missing_ok and any(
+            message in result.stderr.lower() for message in ("no such container", "no such volume")
+        )
+        if result.returncode and not missing:
             raise EngineError(f"Docker {args[0]} failed on the isolated runner")
         return result
 
-    def create_args(self, name, source, deadline, *, startup_deadline=None):
+    def setup_control(self, deadline, *args):
+        self.control(*args, timeout=min(10, max(0.001, deadline - time.monotonic())))
+
+    def stage_volume(self, volume, root, deadline):
+        """Copy candidate files into a fresh Docker-owned volume without starting its loader."""
+        loader = f"{volume}-loader"
+        self.setup_control(deadline, "volume", "create", "--label", self.SOURCE_VOLUME_LABEL, volume)
+        try:
+            self.setup_control(
+                deadline, "create", "--name", loader, "--label", "org.software-biology.e001=true",
+                "--pull=never", "--network=none", "--ipc=none", "--read-only", "--cap-drop=ALL",
+                "--security-opt=no-new-privileges:true", "--user=65534:65534",
+                f"--mount=type=volume,source={volume},target=/submission,volume-nocopy",
+                "--entrypoint=/usr/local/bin/python", self.image,
+                "-I", "-B", "-c", "raise SystemExit(125)",
+            )
+            self.setup_control(deadline, "cp", f"{root}/.", f"{loader}:/submission")
+        finally:
+            self.control("rm", "--force", loader, missing_ok=True)
+
+    def create_args(self, name, source, deadline, *, startup_deadline=None, source_is_volume=False):
         limits = self.limits
         memory = f"{limits.memory_mib}m"
         now = time.monotonic()
@@ -181,6 +207,8 @@ class DockerSandbox:
         if startup_deadline is not None:
             starts_by_ms = wall_now_ms + max(0, int((startup_deadline - now) * 1000))
             timing.extend((str(starts_by_ms), str(limits.execution_ms)))
+        mount = (f"type=volume,source={source},target=/submission,readonly,volume-nocopy"
+                 if source_is_volume else f"type=bind,source={source},target=/submission,readonly")
         return [
             "create", "--name", name, "--label", "org.software-biology.e001=true",
             "--pull=never", "--interactive", "--init=false", "--network=none", "--ipc=none",
@@ -192,7 +220,7 @@ class DockerSandbox:
             f"--cpus={limits.cpu_millis / 1000:.3f}", f"--pids-limit={limits.pids}",
             "--ulimit=core=0:0", "--ulimit=nofile=128:128", "--log-driver=none",
             f"--tmpfs=/tmp:rw,noexec,nosuid,nodev,size={limits.scratch_mib}m,mode=1777",
-            f"--mount=type=bind,source={source},target=/submission,readonly",
+            f"--mount={mount}",
             "--entrypoint=/usr/local/bin/python", self.image,
             "-I", "-S", "-B", "-c", self.watchdog, *timing,
         ]
@@ -206,7 +234,7 @@ class DockerSandbox:
         name = f"e001-{uuid.uuid4().hex}"
         with tempfile.TemporaryDirectory(prefix="e001-candidate-") as directory:
             root = Path(directory).resolve()
-            if "," in str(root):
+            if not self.desktop and "," in str(root):
                 raise EngineError("Docker staging path must not contain a comma")
             root.chmod(0o755)
             for relative, contents in files.items():
@@ -214,20 +242,31 @@ class DockerSandbox:
                 path.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
                 path.write_text(contents, encoding="utf-8")
                 path.chmod(0o444)
+            for folder in root.rglob("*"):
+                if folder.is_dir():
+                    folder.chmod(0o755)
 
             if time.monotonic() >= create_deadline:
                 return expired(startup_deadline is not None)
+            source = f"{name}-source" if self.desktop else root
             try:
                 try:
-                    self.control(*self.create_args(name, root, deadline, startup_deadline=startup_deadline),
-                                 timeout=min(10, max(0.001, create_deadline - time.monotonic())))
+                    if self.desktop:
+                        self.stage_volume(source, root, create_deadline)
+                    self.setup_control(create_deadline, *self.create_args(
+                        name, source, deadline, startup_deadline=startup_deadline, source_is_volume=self.desktop,
+                    ))
                 except EngineError as exc:
                     if startup_deadline is not None and time.monotonic() >= startup_deadline:
-                        raise StartupTimeout("container creation missed its startup deadline") from exc
+                        raise StartupTimeout("container preparation missed its startup deadline") from exc
                     raise
                 return self.attach(name, payload, deadline, startup_deadline=startup_deadline)
             finally:
-                self.control("rm", "--force", name, missing_ok=True)
+                try:
+                    self.control("rm", "--force", name, missing_ok=True)
+                finally:
+                    if self.desktop:
+                        self.control("volume", "rm", source, missing_ok=True)
 
     def attach(self, name, payload, deadline, *, startup_deadline=None):
         if time.monotonic() >= (startup_deadline if startup_deadline is not None else deadline):
