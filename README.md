@@ -17,6 +17,10 @@ This is an independent, early-stage research project, not a claim that software 
 - [Journal](docs/journal/index.md) — dated research notes
 - [Contributing](CONTRIBUTING.md)
 
+## Findings so far
+
+In E001, 11/18 rewrites preserved behavior with a Markdown contract and 8/18 with repository context alone. The result was inconclusive at the 10-point target. AppGenome matched Markdown at 22/30 acceptances and recorded critical violations. Its full cost remains unknown. [E001 results](experiments/001-heredity/results/2026-12-11-confirmatory/README.md)
+
 ## Reproduce the initial fixture
 
 Python 3.10+; no external packages, credentials, or network access needed.
