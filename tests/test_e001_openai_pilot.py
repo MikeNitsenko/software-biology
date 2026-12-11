@@ -1,5 +1,6 @@
 """Exercise the pilot adapter with fake provider responses only."""
 
+from copy import deepcopy
 import json
 from pathlib import Path
 import subprocess
@@ -81,9 +82,43 @@ class PilotAdapterTests(unittest.TestCase):
         changed = dict(config, output_rate=1)
         with self.assertRaisesRegex(ValueError, "frozen manifest"):
             estimate(manifest, changed)
-        manifest["phase"] = "confirmatory"
-        with self.assertRaises(ValueError):
+        manifest["phase"] = "fixture"
+        with self.assertRaisesRegex(ValueError, "pilot or confirmatory"):
             estimate(manifest, config)
+
+    def test_confirmatory_collection_requires_its_own_digest_and_budget(self):
+        manifest, config = pilot()
+        pilot_schedule = estimate(manifest, config)
+        template = manifest["tasks"][0]
+        tasks = []
+        for index in range(10):
+            task = deepcopy(template)
+            kind = ("rewrite", "feature", "state")[index % 3]
+            task.update(id=f"confirmed-{index}", application=f"app-{index % 3}",
+                        kind=kind, h01_rewrite=kind == "rewrite")
+            tasks.append(task)
+        manifest.update(phase="confirmatory", tasks=tasks)
+        schedule = estimate(manifest, config)
+        self.assertEqual(len(schedule["allocations"]), 90)
+        self.assertEqual(schedule["maximum_generation_cost_microusd"], 990000)
+        provider = FakeProvider()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "generation"
+            with self.assertRaisesRegex(ValueError, "approved manifest digest"):
+                generate_batch(manifest, config, out, provider,
+                               approved_digest=pilot_schedule["trial_manifest_digest"],
+                               approved_maximum=990000)
+            with self.assertRaisesRegex(ValueError, "approved maximum"):
+                generate_batch(manifest, config, out, provider,
+                               approved_digest=schedule["trial_manifest_digest"],
+                               approved_maximum=99000)
+            self.assertFalse(out.exists())
+            self.assertEqual(provider.calls, [])
+            self.assertTrue(run_fixture(manifest, config, out, provider))
+            submissions = read_json(out / "submissions.json")
+            self.assertEqual(len(submissions), 90)
+            self.assertEqual({row["disposition"] for row in submissions.values()}, {"submitted"})
+            self.assertEqual([call[0] for call in provider.calls], ["count", "generate"] * 90)
 
     def test_runs_fresh_matched_requests_and_outputs_harness_compatible_submissions(self):
         manifest, config = pilot()

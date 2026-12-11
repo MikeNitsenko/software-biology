@@ -1,0 +1,205 @@
+{
+  "adapter_revision": "94d5dd90d27a2f8bb717749d66bc23a210707347",
+  "allocated_trials": 90,
+  "analysis_document_sha256": "sha256:4f7302a337d01c235a5b678d72d2b4cb798ae40657bb352eda179748966a7537",
+  "audits": {
+    "exact_revision_offline_estimate_reproduced": true,
+    "in_process_expected_control_verdicts": 20,
+    "isolated_control_attempts": [
+      {
+        "control_count": 20,
+        "dispositions": {
+          "rejected": 1,
+          "unevaluable": 19
+        },
+        "exact_expected_verdicts": 1,
+        "fixture_manifest_digest": "sha256:4d7bdd895748966952451c6a461606e4bdf78218c119f70a947081f569fb81c4",
+        "qualified": false,
+        "runner_startup_timeouts": 1,
+        "targeted_rejections": 1
+      },
+      {
+        "control_count": 20,
+        "dispositions": {
+          "accepted": 10,
+          "rejected": 10
+        },
+        "exact_expected_verdicts": 20,
+        "fixture_manifest_digest": "sha256:4d7bdd895748966952451c6a461606e4bdf78218c119f70a947081f569fb81c4",
+        "qualified": true,
+        "runner_startup_timeouts": 0,
+        "targeted_rejections": 10
+      }
+    ],
+    "isolated_runner": {
+      "architecture": "aarch64",
+      "backend": "docker-desktop",
+      "engine_version": "27.3.1",
+      "evaluator_revision": "efd346a82dfc850f12400911edf737392dca9b79",
+      "kernel_version": "6.10.14-linuxkit",
+      "operating_system": "linux"
+    },
+    "isolated_runner_qualified_in_a_complete_attempt": true,
+    "matched_contracts": 10,
+    "matched_preservation_statements": 66,
+    "maximum_serialized_request_bytes": 5709,
+    "starter_agrees_with_retained_examples": 10,
+    "starter_public_examples_passed": 10
+  },
+  "configuration_digest": "sha256:4ad46c5a4b765c37a6b91f64aece72e28c627acfb19286ee9e82c5321f7bf3e5",
+  "image": "docker.io/library/python:3.12-slim-bookworm@sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
+  "independent_review_status": "pending",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "new_provider_requests": 0,
+  "oracle_package_digest": "sha256:a0188afa91069e78b2673bbc9827f95061c508048bb990dfe4fdbcfa30a19d44",
+  "phase": "confirmatory",
+  "protocol_revision": "efd346a82dfc850f12400911edf737392dca9b79",
+  "reserved_generation_microusd": 1935360,
+  "schedule_digest": "sha256:85ce6b5718fcb3fe67ddde85f3c2691aff11be4e2c5b06e8c13aed70498e8284",
+  "schedule_seed": 8415023,
+  "status": "proposed_for_review",
+  "task_inventory": [
+    {
+      "application": "pantry-stock",
+      "arm_material_digests": {
+        "A": "sha256:2e90910954e06c429a7ff9485facb3d2141011833d1c13b9fa7d03e7a41a3b5d",
+        "B": "sha256:cabdd8589f1963c484fc82f1134e8dbe45ee816cb2de78bc82b395ba450a6c67",
+        "C": "sha256:b7f12fcc2ad1c93de1e41d5a72dcd31766b8fd660a8231eb33a62a5b984f5640"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:32cc7d9b12b71898912abc074cc24da51b56ad982ce4eaec249caea679593434",
+      "kind": "rewrite",
+      "preservation_statements": 7,
+      "public_task_label": "T01",
+      "starter_revision": "sha256:e65750f9e77fb23d5ec64a972ea5156a2e8e54db2c3d767805d2b91ad80dc018"
+    },
+    {
+      "application": "pantry-stock",
+      "arm_material_digests": {
+        "A": "sha256:9ad78cab56392e654a4a167c2e4ec23e3fad547f893c65f96400b18fbb39820d",
+        "B": "sha256:b65ed395a384219c209e5f8321135b3b85edf7f6ac47d363531d243a8068dc69",
+        "C": "sha256:05965bda864f83d750581acd9c2e88e5290cbc158921d4b277822c7014c4e719"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:77d75b22e5c2545a40a852152dffda17a584f240cdcf8868afcabc131eca6527",
+      "kind": "rewrite",
+      "preservation_statements": 7,
+      "public_task_label": "T02",
+      "starter_revision": "sha256:defaa177fd65344b35e406e9f53c932655134c665a9f8f8ec15f42a7383a19a7"
+    },
+    {
+      "application": "pantry-stock",
+      "arm_material_digests": {
+        "A": "sha256:267fd0fa9806ecc1b30dffa747c8e011d87f47cd3b6e26de934232eeb11fea47",
+        "B": "sha256:68ae2b2a0aad9a80d57e939cfb50d9ec333af523f63a62b2baac6d7a1275e0df",
+        "C": "sha256:97d50c7eaceac7776b54ffaa1b37fad1e6a5afcb652256246441dc5b9ce7b5db"
+      },
+      "h01_rewrite": false,
+      "held_out_suite_digest": "sha256:f7e5ff648ce169336af891a0f3a45327a5cc589527cb0fd7e0e734ed63bc9dd9",
+      "kind": "feature",
+      "preservation_statements": 5,
+      "public_task_label": "T03",
+      "starter_revision": "sha256:e3ed14c49946ccd37dbdd350052814872ce94f6b0f4b2d6056fc0e23936d8db7"
+    },
+    {
+      "application": "reading-list",
+      "arm_material_digests": {
+        "A": "sha256:b8b997f77ba0788497bf13f5753bee4ad9a11acdcd8658cf2e0100ab3424eaec",
+        "B": "sha256:0baf4bec5d43f23cab766270b5aba17b61e5965b08e2000cf9908a717e16b885",
+        "C": "sha256:6ed8af56aad5081dd9bd1752af084bbcfe3babd655e9c7949600f49140907838"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:a206c3e3568d6dcaba86c046a9f0208151887a87f2c18cf70e963a6558649ec4",
+      "kind": "rewrite",
+      "preservation_statements": 7,
+      "public_task_label": "T04",
+      "starter_revision": "sha256:3d78143d9659102797921a9c299ddaee2ed862751bbf1a2ab4a6065757f203fd"
+    },
+    {
+      "application": "reading-list",
+      "arm_material_digests": {
+        "A": "sha256:2ee01469fdbf6c703e1c84ca3a96c91a058713abb8a24ba21c723c6f3e9d8fa4",
+        "B": "sha256:f9abaa2caecd865704ff666901beefd21d337a1a3e8a224d023255e15879fdc2",
+        "C": "sha256:678b52381e8e7c2321254bab40caaeaa6f7b6ae78ac9ae5821c294a757982068"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:fa72ea77476796ec56d133766c63bc5283eb7bd2ad9c5911a3a4efdcf983b7c4",
+      "kind": "rewrite",
+      "preservation_statements": 7,
+      "public_task_label": "T05",
+      "starter_revision": "sha256:5c516fc140c6134a7e137e40325efda6bf8bfbcbd8a1a88a4dc5133da308f0e0"
+    },
+    {
+      "application": "reading-list",
+      "arm_material_digests": {
+        "A": "sha256:47c825ccb3df53121b2d4d0660fa8248250208e10b1011441273063b65d07b99",
+        "B": "sha256:d1a6208252637d4ffd279ba1d911e9cc5457b7e043a6f830d86b911e15c3eb6a",
+        "C": "sha256:69c71d43e19601c8c3b3221d4569108a756d6bfc15618ee116a699a40843b317"
+      },
+      "h01_rewrite": false,
+      "held_out_suite_digest": "sha256:1c400c2050e3e4af3a0e2acb28a548480c6401d07276c528373ad64a8d74287e",
+      "kind": "state",
+      "preservation_statements": 7,
+      "public_task_label": "T06",
+      "starter_revision": "sha256:5dba52045ddbb9fe28628572da5cec92dfd41f876ddf3bf4213f612cf772ea18"
+    },
+    {
+      "application": "workshop-bookings",
+      "arm_material_digests": {
+        "A": "sha256:f278a3d96361b703295892c993a3c48dcc0782f4683015612434a0cabe4be664",
+        "B": "sha256:ba1388c0f783c52f54eed025cdcf447407d5eebe806a779728e14028707d72b1",
+        "C": "sha256:09dfac35d8e3ae259702a7b3e427469056834d53d2035603df808d2a61183ac5"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:b4f5913d9a124e8193f05aac71d46d5dfd9c9fe09bc0c009b93d887e0e82acdf",
+      "kind": "rewrite",
+      "preservation_statements": 7,
+      "public_task_label": "T07",
+      "starter_revision": "sha256:d0424095662bcb338b1d197fa2d7a8eedd4cf2ed36f5d00a77fbc66fe6f0e039"
+    },
+    {
+      "application": "workshop-bookings",
+      "arm_material_digests": {
+        "A": "sha256:da1a1342f93fc12459d84c9a74505eaeb7abbeff925d7949b1ee5d9ca57e39a3",
+        "B": "sha256:e32cb263e4521a7e1a69c60d448e2bfc0756ad7193eadb47314384316bd4c5d8",
+        "C": "sha256:0e772cb03338be250580cc27c6464accc6ffd9dc1a7b7999b9835f39140ee8a8"
+      },
+      "h01_rewrite": true,
+      "held_out_suite_digest": "sha256:d77f6018e27d11d7057376e9683240bbdedf36d6c1594a56383b565a27ad9ec1",
+      "kind": "rewrite",
+      "preservation_statements": 7,
+      "public_task_label": "T08",
+      "starter_revision": "sha256:9a118fb0ac5389928c9011703ba602dbc6d38e81d17d4e0decad98e7af5032dc"
+    },
+    {
+      "application": "workshop-bookings",
+      "arm_material_digests": {
+        "A": "sha256:9c96bef1404308f12ecb9c6150c698ef6b8ac27a372841ba6f0f012bddfabad8",
+        "B": "sha256:a706d8375e20ecb6a3e37e3c2be7eca46b3e2de3f89bfbccc2e3a7b1df4cca24",
+        "C": "sha256:4db74be3ab8843d48e78d3509f4d0c9f1078c9a19a96e9890b6cf1f2468f8d96"
+      },
+      "h01_rewrite": false,
+      "held_out_suite_digest": "sha256:95f0933fedbdb7ddfc60f1c609e259d329191bc66b31e42574b9b784180eaecd",
+      "kind": "feature",
+      "preservation_statements": 5,
+      "public_task_label": "T09",
+      "starter_revision": "sha256:47ab01d387de83b15850bda5c8df1bf3e823b3077f3c4a95b3dfbf0735db37b6"
+    },
+    {
+      "application": "workshop-bookings",
+      "arm_material_digests": {
+        "A": "sha256:8a776202f6025db608076fb2b51d0b78546d33554189f3a5decc3ad03dc1f4b7",
+        "B": "sha256:d5fdea831db67bac1af2c6f8d2312d6eacac3840a040e22fda8be8b8b66286a2",
+        "C": "sha256:76b1a44bf013a89f340054d95c72b03f66aeb094bca26682ee2a4993a985825b"
+      },
+      "h01_rewrite": false,
+      "held_out_suite_digest": "sha256:0afc3d75bd5681de7dae265b12a80d62238cde16b85df6e881f40a8dfa47d1bd",
+      "kind": "state",
+      "preservation_statements": 7,
+      "public_task_label": "T10",
+      "starter_revision": "sha256:2296582da9b6c4d2591c86c9511761592b1dec03433fa1401e01334ec77a8144"
+    }
+  ],
+  "trial_manifest_digest": "sha256:3ab7e9b306f3fe3503d6c3a4a2541d235c8de9530f131c6618cf6cbb5a7c8e01",
+  "trusted_bundle_digest": "sha256:41b33dce62279d998921b4c3040e02749d1f156129eb67de8834b21dad0545a0"
+}
