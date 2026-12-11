@@ -7,7 +7,7 @@ Living, reviewable queue. Read RESEARCH_PLAN.md first. Status: ready, proposed, 
 | R01.1 | done | Map foundational software evolution and artificial life literature; [reviewed note and source register](../docs/research/foundations.md) (maintainer acceptance of this PR completes the deliverable) | #2 |
 | R01.2 | done | [Review and source register](../docs/research/evolutionary-search.md): evolutionary programming, diversity, AI-driven search and strong baselines (complete upon maintainer acceptance of this PR) | #2 |
 | R01.3 | done | [Comparative review](../docs/research/contracts-and-heredity.md), source register and matched examples (complete upon maintainer acceptance of this PR) | #2 |
-| R02.1 | in-review | [Formal foundations](../docs/research/formal-foundations.md) and [iteration record](iterations/2026-12-10-research-04.md). Completion requires maintainer acceptance and merge. | #2; R01.1–R01.3 |
+| R02.1 | done | [Formal foundations](../docs/research/formal-foundations.md) and [iteration record](iterations/2026-12-10-research-04.md). | #2; R01.1–R01.3; PR #17 |
 | R03.1 | proposed | Compare genome representation to existing engineering primitives; design decision and examples, no gratuitous version bump | R01.3, R02.1 |
 | R04.1 | done | [Three-arm E001 protocol](../experiments/001-heredity/PROTOCOL.md) and [confirmatory design](../experiments/001-heredity/CONFIRMATORY.md). The maintainer approved the frozen package and spending cap before collection. | #3; PRs #18, #23 |
 | R05.1 | done | [Isolated E001 evaluation harness](../experiments/001-heredity/HARNESS.md) and [Docker Desktop qualification with 20 trusted controls](iterations/2026-12-11-research-11.md). | #4; PRs #19, #24 |
