@@ -1,6 +1,14 @@
 # Software Biology — living research plan
 
-Version 0.1 · 2026-12-10 · Maintainer: MikeNitsenko · Status: active, exploratory
+Version 0.1 · 2026-12-10 · Maintainer: MikeNitsenko · Status: paused
+
+## Research pause
+
+Active research is paused as of 2026-12-11. The E001 preservation estimate for adding a Markdown contract was positive, with uncertainty spanning the prespecified worthwhile threshold. AppGenome and Markdown had the same acceptance count, AppGenome failed the zero-critical-violation condition, and full cost was unavailable. In the R03.1 walkthrough, a Markdown contract with pinned references was sufficient to identify evidence that did not cover a revised obligation. The available evidence leaves open whether the approach reduces the time or full cost of an accepted change at comparable quality. [E001 results](experiments/001-heredity/results/2026-12-11-confirmatory/README.md) · [R03.1 decision](docs/research/current-inheritance-evidence.md)
+
+Reconsider the pause when real development reveals a recurring, costly problem that ordinary contracts, tests and review leave unresolved. Document concrete cases and their impact, such as repeated rework or regressions after changes. Identify why the ordinary workflow falls short and propose one bounded comparison that measures time and full cost per accepted change at comparable quality. The maintainer reviews that case before restarting research.
+
+The research cadence and frontier scans below apply when research is active. Proposed work stays in the queue for later review.
 
 ## Research question
 
@@ -26,7 +34,7 @@ Look for relevant recent primary research, credible technical reports, OSS proje
 
 ## Operating cadence
 
-Two research iterations per week (one deep topic, one frontier/evidence or next bounded experiment-design task); daily lightweight community triage; weekly synthesis and outreach draft within the second research iteration rather than a separate job. The schedule is an operational default, not a requirement to produce new claims on every run.
+When active, the default is two research iterations per week (one deep topic, one frontier/evidence or next bounded experiment-design task); daily lightweight community triage; weekly synthesis and outreach draft within the second research iteration rather than a separate job. The schedule is an operational default, not a requirement to produce new claims on every run.
 
 The authoritative working queue is [research/QUEUE.md](research/QUEUE.md). Use repository state, issue dependencies and open PRs, not chat memory, to choose next work. If the highest-priority item is blocked or has a pending PR, choose the next independent item. No more than two open agent-authored research PRs at a time; if full, review and summarize blockers instead. Human-reviewed changes on main supersede the queue. Never mark a task completed solely because an unmerged draft exists.
 
@@ -54,4 +62,4 @@ Human approval is required for merges, releases, public social posts, paid exper
 
 ## Evaluation of this research process
 
-Each weekly retrospective asks: What evidence changed a decision? Which artifacts can a third party reproduce? Did we duplicate existing work? What was blocked and why? Did review load exceed value? What should we change or stop? Once R01–R04 are reviewed, decide whether to advance R05 or abandon/simplify the abstraction.
+Each weekly retrospective asks: What evidence changed a decision? Which artifacts can a third party reproduce? Did we duplicate existing work? What was blocked and why? Did review load exceed value? What should we change or stop? Review any proposal to restart against the [resumption criteria](#research-pause).
