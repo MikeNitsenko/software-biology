@@ -37,6 +37,8 @@ The [founding essays](../essays/) explain the thought experiments and philosophi
 
 [Draft vocabulary and example](appgenome.html). H01 and H05 are the first targets. A genome is a hypothesis about what information is worth preserving, not a substitute for source code.
 
+[R03.1 — Keeping inheritance evidence current](current-inheritance-evidence.html) compares the published paired example and traces how a prior evaluation becomes insufficient for a revised obligation.
+
 ## Software ecology
 
 Study populations, dependencies, capability transfer, resource limits, lifecycle and archival. Begin with isolated, finite populations; do not infer open-ended evolution from a short experiment.
