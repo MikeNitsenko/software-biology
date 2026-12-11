@@ -11,6 +11,10 @@ Imagine a group of friends asking an AI to create a tiny game for one evening. T
 
 As AI lowers the cost of creating and modifying software, the challenge may shift from writing individual programs to preserving useful behavior, organizing variation and managing populations of related applications. Software Biology is an open inquiry into that possibility, not a claim that software is alive.
 
+## Findings so far
+
+In E001, 11/18 rewrites preserved behavior with a Markdown contract and 8/18 with repository context alone. The result was inconclusive at the 10-point target. AppGenome matched Markdown at 22/30 acceptances and recorded critical violations. Its full cost remains unknown. [E001 results](https://github.com/MikeNitsenko/software-biology/blob/main/experiments/001-heredity/results/2026-12-11-confirmatory/README.md)
+
 ## Start with the ideas
 
 <div class="essay-list">
@@ -46,5 +50,3 @@ As AI lowers the cost of creating and modifying software, the challenge may shif
 ## Research, evidence and participation
 
 Read the [manifesto](manifesto.html), explore the [research questions](research/), or inspect the [first experimental protocol](lab.html). The [journal](journal/) records revisions and findings. We publish failures as well as successes.
-
-<div class="note"><strong>Current status:</strong> conceptual framework and a small deterministic test fixture. No controlled AI-agent experiment has been completed.</div>
