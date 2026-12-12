@@ -34,7 +34,7 @@ The fixture validates a toy behavioral contract against several hand-written var
 
 ## Website
 
-The `docs/` folder is a GitHub Pages-ready Jekyll site. Configure Pages to deploy from `main`, `/docs`. See [PUBLISHING.md](PUBLISHING.md).
+The public research site is available at [Software Biology](https://mikenitsenko.github.io/software-biology/). The `docs/` folder is a GitHub Pages-ready Jekyll site. Configure Pages to deploy from `main`, `/docs`. See [PUBLISHING.md](PUBLISHING.md).
 
 ## Status and licensing
 
