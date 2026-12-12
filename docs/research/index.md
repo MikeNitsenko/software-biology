@@ -5,17 +5,19 @@ title: Research agenda
 
 # Research agenda
 
-Each hypothesis has a stable identifier. Statuses: proposed, protocol-ready, running, supported in scope, not supported, inconclusive. A result is always bounded by the evaluated tasks and conditions.
+Each hypothesis has a stable identifier. Statuses: proposed, protocol-ready, running, supported in scope, not supported, inconclusive, guard failed / target unevaluated. A result is always bounded by the evaluated tasks and conditions.
 
 | ID | Hypothesis | Test | Status |
 |---|---|---|---|
-| H01 | Semantic heredity | Preserve independent behavioral contracts across a rewrite | Protocol-ready |
+| H01 | Semantic heredity | Preserve independent behavioral contracts across a rewrite | Inconclusive at worthwhile threshold |
 | H02 | Cumulative adaptation | Compare sequential changes against fresh generation | Proposed |
 | H03 | Recombination | Transfer a capability across implementations versus regenerate | Proposed |
 | H04 | Specialization | Compare variants under different task distributions | Proposed |
-| H05 | Genome efficiency | Compare cost per accepted change with and without a genome | Protocol-ready |
+| H05 | Genome efficiency | Compare cost per accepted change with and without a genome | Critical guard failed; full-cost target unevaluated |
 | H06 | Invariant stability | Track violations over ten sequential mutations | Proposed |
 | H07 | Diversity advantage | Change requirements after selecting candidates; compare equal budgets | Proposed |
+
+**Research paused since 2026-12-11.** E001 is complete. H01 showed a positive preservation estimate (+16.7 percentage points; 95% interval +5.6 to +27.8) spanning the +10-point worthwhile threshold. For H05, AppGenome matched Markdown at 22/30 acceptances but failed the zero-critical-violation guard; full cost was unavailable. The remaining hypotheses are proposed, not scheduled. [E001 results](https://github.com/MikeNitsenko/software-biology/blob/main/experiments/001-heredity/results/2026-12-11-confirmatory/README.md) · [Resumption criteria](https://github.com/MikeNitsenko/software-biology/blob/main/RESEARCH_PLAN.md#research-pause).
 
 ## Why these questions?
 
@@ -35,7 +37,7 @@ The [founding essays](../essays/) explain the thought experiments and philosophi
 
 ## AppGenome
 
-[Draft vocabulary and example](appgenome.html). H01 and H05 are the first targets. A genome is a hypothesis about what information is worth preserving, not a substitute for source code.
+[Draft vocabulary and example](appgenome.html). H01 and H05 were evaluated in E001. A genome is a hypothesis about what information is worth preserving, not a substitute for source code.
 
 [R03.1 — Keeping inheritance evidence current](current-inheritance-evidence.html) compares the published paired example and traces how a prior evaluation becomes insufficient for a revised obligation.
 
@@ -47,11 +49,8 @@ Study populations, dependencies, capability transfer, resource limits, lifecycle
 
 Read the [research plan](plan.html) for workstreams, decision gates and iteration records.
 
-## Roadmap
+## Research status and resumption
 
-1. Review terminology and related work; stabilize E001 protocol before collecting data.
-2. Construct held-out test cases and comparable agent prompts; measure a small pilot.
-3. Publish all trial records, including unsuccessful changes; invite replication.
-4. Decide whether to refine the representation, abandon it, or test recombination and diversity.
+The literature review, E001 protocol, exploratory pilot, confirmatory collection and representation walkthrough are complete. R03.1 found Markdown contracts with pinned references sufficient for its evaluated walkthrough. No new experiments are scheduled.
 
-New questions should be proposed through GitHub issues and reviewed before being added to the agenda.
+Reconsider only when real development reveals a recurring, costly problem unresolved by ordinary contracts, tests and review. The maintainer must review a concrete case and a bounded comparison measuring time and full cost per accepted change at comparable quality before research resumes. See the [working queue](https://github.com/MikeNitsenko/software-biology/blob/main/research/QUEUE.md).
